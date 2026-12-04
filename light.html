@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>光影小偵探：光的直進與反射實驗室</title>
+    <!-- 引入 Tailwind CSS 以建立響應式排版與圓角卡片 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Google Fonts 圓體字型，適合國小學童閱讀 -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background: linear-gradient(135deg, #FEF9C3 0%, #E0F2FE 50%, #FCE7F3 100%);
+            min-height: 100vh;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        /* 活潑可愛的 3D 立體按鈕特效 */
+        .kid-btn {
+            transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 5px 0 rgba(0, 0, 0, 0.18);
+        }
+        .kid-btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 1px 0 rgba(0, 0, 0, 0.18);
+        }
+
+        /* Canvas 容器樣式 */
+        .canvas-box {
+            background: radial-gradient(circle at center, #1E293B 0%, #0F172A 100%);
+            border: 6px solid #38BDF8;
+            box-shadow: inset 0 0 25px rgba(0, 0, 0, 0.6), 0 10px 20px rgba(14, 165, 233, 0.15);
+            position: relative;
+            overflow: hidden;
+            touch-action: none; /* 防止觸控滑動時捲動頁面 */
+        }
+
+        /* 滑桿自訂樣式，方便小朋友拖曳 */
+        input[type=range] {
+            -webkit-appearance: none;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 14px;
+            cursor: pointer;
+            background: #BAE6FD;
+            border-radius: 999px;
+            border: 2px solid #0284C7;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            height: 30px;
+            width: 30px;
+            border-radius: 50%;
+            background: #FACC15;
+            border: 3px solid #CA8A04;
+            cursor: pointer;
+            -webkit-appearance: none;
+            margin-top: -10px;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.3);
+        }
+
+        /* 動畫效果 */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        .float-anim {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.7); opacity: 0; }
+            80% { transform: scale(1.05); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .pop-in {
+            animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+    </style>
+</head>
+<body class="p-3 sm:p-6 flex flex-col items-center">
+
+    <!-- 頂部標題與關卡導覽列 -->
+    <header class="w-full max-w-4xl bg-white/95 backdrop-blur rounded-3xl p-4 sm:p-5 shadow-xl border-4 border-amber-300 mb-5">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-12 h-12 sm:w-14 sm:h-14 bg-amber-400 rounded-2xl flex items-center justify-center text-3xl shadow-inner border-2 border-amber-500 float-anim">
+                    🔦
+                </div>
+                <div>
+                    <span class="inline-block bg-sky-100 text-sky-700 text-xs sm:text-sm font-bold px-3 py-0.5 rounded-full mb-1">
+                        國小四年級自然科學（翰林版）
+                    </span>
+                    <h1 class="text-xl sm:text-2xl md:text-3xl font-black text-slate-800 tracking-wide">
+                        光影小偵探：光的直進與反射
+                    </h1>
+                </div>
+            </div>
+
+            <!-- 關卡進度與星星計分 -->
+            <div class="flex items-center gap-2 bg-amber-50 px-4 py-2 rounded-2xl border-2 border-amber-200">
+                <span class="text-sm font-bold text-amber-800">獲得勳章：</span>
+                <div id="star-badges" class="flex gap-1 text-2xl">
+                    <span id="badge-1" class="opacity-30 transition-all duration-300" title="第一關勳章">⭐</span>
+                    <span id="badge-2" class="opacity-30 transition-all duration-300" title="第二關勳章">⭐</span>
+                    <span id="badge-3" class="opacity-30 transition-all duration-300" title="第三關勳章">⭐</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 關卡切換按鈕列 -->
+        <nav class="grid grid-cols-3 gap-2 sm:gap-4 mt-4 pt-4 border-t-2 border-dashed border-slate-200">
+            <button onclick="switchLevel(1)" id="nav-btn-1" class="kid-btn py-2.5 px-2 sm:px-4 rounded-2xl font-black text-sm sm:text-base flex items-center justify-center gap-1.5 bg-amber-400 text-slate-900 border-2 border-amber-500">
+                <span>1️⃣</span> <span>光的直進實驗</span>
+            </button>
+            <button onclick="switchLevel(2)" id="nav-btn-2" class="kid-btn py-2.5 px-2 sm:px-4 rounded-2xl font-black text-sm sm:text-base flex items-center justify-center gap-1.5 bg-slate-100 text-slate-600 border-2 border-slate-300 hover:bg-sky-100">
+                <span>2️⃣</span> <span>鏡子反射挑戰</span>
+            </button>
+            <button onclick="switchLevel(3)" id="nav-btn-3" class="kid-btn py-2.5 px-2 sm:px-4 rounded-2xl font-black text-sm sm:text-base flex items-center justify-center gap-1.5 bg-slate-100 text-slate-600 border-2 border-slate-300 hover:bg-pink-100">
+                <span>3️⃣</span> <span>光學應用連連看</span>
+            </button>
+        </nav>
+    </header>
+
+    <!-- 主遊戲區容器 -->
+    <main class="w-full max-w-4xl bg-white/95 rounded-3xl p-4 sm:p-6 shadow-xl border-4 border-sky-300 relative">
+
+        <!-- ========================================== -->
+        <!-- 關卡一：光的直進實驗 -->
+        <!-- ========================================== -->
+        <section id="level-1" class="block">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                <div>
+                    <h2 class="text-xl sm:text-2xl font-black text-sky-700 flex items-center gap-2">
+                        🧪 關卡一：光的直進實驗
+                    </h2>
+                    <p class="text-slate-600 text-sm sm:text-base font-medium mt-1">
+                        任務目標：切換不同的管子，按下「發射光線」，觀察光線能不能順利照亮前方的「笑臉目標」吧！
+                    </p>
+                </div>
+                <div class="bg-sky-50 border-2 border-sky-200 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold text-sky-800 shrink-0">
+                    💡 觀察重點：光會轉彎嗎？
+                </div>
+            </div>
+
+            <!-- Canvas 實驗室畫布 -->
+            <div class="canvas-box rounded-2xl w-full h-64 sm:h-80 mb-4">
+                <canvas id="canvas-level-1" class="w-full h-full block"></canvas>
+            </div>
+
+            <!-- 實驗提示訊息框 -->
+            <div id="feedback-1" class="mb-4 p-3.5 rounded-2xl bg-slate-100 border-2 border-slate-300 text-slate-700 font-bold text-center text-sm sm:text-base transition-all">
+                請選擇「直線軟管」或「彎曲軟管」，再點擊右側的發射按鈕！
+            </div>
+
+            <!-- 控制面板 -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-5">
+                <div class="flex gap-3 w-full sm:w-auto justify-center">
+                    <button id="btn-pipe-straight" onclick="setPipeType('straight')" class="kid-btn flex-1 sm:flex-initial py-3 px-5 rounded-2xl font-black text-base bg-sky-500 text-white border-2 border-sky-600 flex items-center justify-center gap-2">
+                        📏 直線軟管
+                    </button>
+                    <button id="btn-pipe-bent" onclick="setPipeType('bent')" class="kid-btn flex-1 sm:flex-initial py-3 px-5 rounded-2xl font-black text-base bg-slate-200 text-slate-700 border-2 border-slate-300 flex items-center justify-center gap-2">
+                        〰️ 彎曲軟管
+                    </button>
+                </div>
+
+                <button onclick="fireLaserLevel1()" class="kid-btn w-full sm:w-auto py-3 px-8 rounded-2xl font-black text-lg bg-gradient-to-r from-amber-400 to-orange-400 text-slate-900 border-2 border-orange-500 flex items-center justify-center gap-2">
+                    🔦 發射光線！
+                </button>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- 關卡二：鏡子反射挑戰 -->
+        <!-- ========================================== -->
+        <section id="level-2" class="hidden">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                <div>
+                    <h2 class="text-xl sm:text-2xl font-black text-indigo-700 flex items-center gap-2">
+                        🪞 關卡二：鏡子反射挑戰
+                    </h2>
+                    <p class="text-slate-600 text-sm sm:text-base font-medium mt-1">
+                        任務目標：拖曳滑桿（或直接在畫面上滑動）旋轉平面鏡，讓反射光線精準照亮右上角的「小熊玩偶」🧸！
+                    </p>
+                </div>
+                <div class="bg-indigo-50 border-2 border-indigo-200 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold text-indigo-800 shrink-0">
+                    📐 科學原理：入射角 ＝ 反射角
+                </div>
+            </div>
+
+            <!-- Canvas 反射畫布 -->
+            <div class="canvas-box rounded-2xl w-full h-72 sm:h-96 mb-4 cursor-grab active:cursor-grabbing">
+                <canvas id="canvas-level-2" class="w-full h-full block"></canvas>
+                <!-- 畫面內提示小標籤 -->
+                <div class="absolute top-3 left-3 bg-slate-900/80 text-sky-300 text-xs font-bold px-3 py-1.5 rounded-xl border border-sky-500/40 pointer-events-none">
+                    入射角：<span id="angle-inc-display" class="text-amber-300">45°</span> ｜ 反射角：<span id="angle-ref-display" class="text-emerald-300">45°</span>
+                </div>
+            </div>
+
+            <!-- 鏡子角度控制器 -->
+            <div class="bg-sky-50 p-4 rounded-2xl border-2 border-sky-200 flex flex-col sm:flex-row items-center gap-4">
+                <div class="flex items-center gap-2 shrink-0">
+                    <span class="text-2xl">🔄</span>
+                    <label for="mirror-slider" class="font-black text-slate-800 text-base">調整鏡子角度：</label>
+                </div>
+                <input type="range" id="mirror-slider" min="-65" max="25" value="-35" class="w-full flex-1">
+                <div class="flex items-center gap-2 shrink-0">
+                    <span id="mirror-deg-label" class="bg-white px-3 py-1 rounded-xl border-2 border-sky-300 font-black text-sky-700 w-16 text-center">
+                        -35°
+                    </span>
+                    <button onclick="resetLevel2()" class="kid-btn bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold py-1.5 px-3 rounded-xl border-2 border-slate-300 text-sm">
+                        重置
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- 關卡三：光學應用連連看 -->
+        <!-- ========================================== -->
+        <section id="level-3" class="hidden">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                <div>
+                    <h2 class="text-xl sm:text-2xl font-black text-pink-700 flex items-center gap-2">
+                        🧩 關卡三：生活光學應用分類賽
+                    </h2>
+                    <p class="text-slate-600 text-sm sm:text-base font-medium mt-1">
+                        任務目標：先點選一張「生活現象卡片」，再點選它屬於「光的直進」還是「光的反射」喔！
+                    </p>
+                </div>
+                <div class="bg-pink-50 border-2 border-pink-200 px-3 py-1.5 rounded-xl text-sm font-black text-pink-800 shrink-0">
+                    完成進度：<span id="match-progress">0</span> / 5
+                </div>
+            </div>
+
+            <!-- 待分類卡片區 -->
+            <div class="bg-amber-50/80 p-4 rounded-2xl border-2 border-amber-200 mb-5">
+                <p class="text-xs font-bold text-amber-800 mb-2.5">👇 點選下方卡片進行分類：</p>
+                <div id="cards-pool" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 sm:gap-3">
+                    <!-- 由 JavaScript 動態生成 5 張卡片 -->
+                </div>
+            </div>
+
+            <!-- 即時科學小博士解說框 -->
+            <div id="feedback-3" class="mb-5 p-4 rounded-2xl bg-sky-50 border-2 border-sky-200 text-slate-700 font-bold text-sm sm:text-base flex items-center gap-3 min-h-[72px]">
+                <span class="text-3xl">🦉</span>
+                <span id="feedback-3-text">貓頭鷹博士：請先點選一張上方的生活卡片，再選擇下面的分類箱喔！</span>
+            </div>
+
+            <!-- 兩個分類桶（光的直進 vs 光的反射） -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <!-- 分類箱 A：光的直進 -->
+                <div onclick="classifyCard('straight')" class="kid-btn cursor-pointer bg-gradient-to-b from-amber-100 to-amber-200 hover:from-amber-200 hover:to-amber-300 border-4 border-amber-400 rounded-3xl p-4 flex flex-col items-center">
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="text-3xl">🔦</span>
+                        <h3 class="text-xl font-black text-amber-900">光的直進</h3>
+                    </div>
+                    <p class="text-xs text-amber-800 font-bold mb-3">光沿著直線前進、無法繞過物體</p>
+                    <div id="bucket-straight" class="w-full min-h-[90px] bg-white/70 rounded-2xl p-2.5 flex flex-wrap gap-2 justify-center items-center border-2 border-dashed border-amber-400">
+                        <span class="text-amber-600/60 text-sm font-bold placeholder-text">點擊此處放入卡片</span>
+                    </div>
+                </div>
+
+                <!-- 分類箱 B：光的反射 -->
+                <div onclick="classifyCard('reflection')" class="kid-btn cursor-pointer bg-gradient-to-b from-sky-100 to-sky-200 hover:from-sky-200 hover:to-sky-300 border-4 border-sky-400 rounded-3xl p-4 flex flex-col items-center">
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="text-3xl">🪞</span>
+                        <h3 class="text-xl font-black text-sky-900">光的反射</h3>
+                    </div>
+                    <p class="text-xs text-sky-800 font-bold mb-3">光遇到光滑物體表面會改變方向彈回</p>
+                    <div id="bucket-reflection" class="w-full min-h-[90px] bg-white/70 rounded-2xl p-2.5 flex flex-wrap gap-2 justify-center items-center border-2 border-dashed border-sky-400">
+                        <span class="text-sky-600/60 text-sm font-bold placeholder-text">點擊此處放入卡片</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 重玩關卡三按鈕 -->
+            <div class="mt-4 text-right">
+                <button onclick="initLevel3()" class="text-sm font-bold text-slate-500 hover:text-slate-800 underline">
+                    🔄 重新洗牌再玩一次
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 自訂彈出獎勵視窗 (取代 alert) -->
+    <div id="reward-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 text-center border-4 border-amber-400 shadow-2xl pop-in">
+            <div id="modal-emoji" class="text-6xl mb-3 float-anim">🏆</div>
+            <h3 id="modal-title" class="text-2xl font-black text-slate-800 mb-2">太棒了！實驗成功！</h3>
+            <p id="modal-desc" class="text-slate-600 font-bold text-base mb-5 leading-relaxed">
+                你成功發現了光的科學秘密！
+            </p>
+            <div class="flex gap-3 justify-center">
+                <button onclick="closeModal()" class="kid-btn py-2.5 px-6 rounded-2xl font-black bg-slate-200 text-slate-700 border-2 border-slate-300">
+                    繼續觀察
+                </button>
+                <button id="modal-next-btn" onclick="goNextLevel()" class="kid-btn py-2.5 px-6 rounded-2xl font-black bg-amber-400 text-slate-900 border-2 border-amber-500">
+                    前往下一關 ➡️
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // 全域狀態與音效系統 (Web Audio API 合成可愛音效)
+        // ==========================================
+        const state = {
+            currentLevel: 1,
+            badges: { 1: false, 2: false, 3: false },
+            // 關卡一狀態
+            pipeType: 'straight', // 'straight' 或 'bent'
+            laserProgress1: 0,
+            isFiring1: false,
+            animId1: null,
+            // 關卡二狀態
+            mirrorAngleDeg: -35, // 鏡面角度（度）
+            level2Solved: false,
+            isDraggingMirror: false,
+            // 關卡三狀態
+            selectedCardId: null,
+            matchedCount: 0
+        };
+
+        // 簡易合成音效，無需外部音檔
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        function playSound(type) {
+            try {
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                const now = audioCtx.currentTime;
+                if (type === 'laser') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(600, now);
+                    osc.frequency.exponentialRampToValueAtTime(1200, now + 0.18);
+                    gain.gain.setValueAtTime(0.15, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.2);
+                    osc.start(now);
+                    osc.stop(now + 0.2);
+                } else if (type === 'success') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(523.25, now); // C5
+                    osc.frequency.setValueAtTime(659.25, now + 0.1); // E5
+                    osc.frequency.setValueAtTime(783.99, now + 0.2); // G5
+                    osc.frequency.setValueAtTime(1046.5, now + 0.3); // C6
+                    gain.gain.setValueAtTime(0.2, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.55);
+                    osc.start(now);
+                    osc.stop(now + 0.55);
+                } else if (type === 'error') {
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(220, now);
+                    osc.frequency.linearRampToValueAtTime(150, now + 0.25);
+                    gain.gain.setValueAtTime(0.15, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.28);
+                    osc.start(now);
+                    osc.stop(now + 0.28);
+                } else if (type === 'click') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(450, now);
+                    gain.gain.setValueAtTime(0.1, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.06);
+                    osc.start(now);
+                    osc.stop(now + 0.06);
+                }
+            } catch (e) {
+                // 忽略瀏覽器音訊限制錯誤
+            }
+        }
+
+        // 點亮頂部勳章
+        function earnBadge(levelNum) {
+            if (!state.badges[levelNum]) {
+                state.badges[levelNum] = true;
+                const badgeEl = document.getElementById(`badge-${levelNum}`);
+                badgeEl.classList.remove('opacity-30');
+                badgeEl.classList.add('scale-125');
+                setTimeout(() => badgeEl.classList.remove('scale-125'), 400);
+            }
+        }
+
+        // 顯示自訂獎勵視窗
+        function showModal(emoji, title, desc, showNextBtn = true) {
+            document.getElementById('modal-emoji').textContent = emoji;
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-desc').textContent = desc;
+            const nextBtn = document.getElementById('modal-next-btn');
+            if (showNextBtn && state.currentLevel < 3) {
+                nextBtn.classList.remove('hidden');
+            } else {
+                nextBtn.classList.add('hidden');
+            }
+            const modal = document.getElementById('reward-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            playSound('click');
+            const modal = document.getElementById('reward-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function goNextLevel() {
+            closeModal();
+            if (state.currentLevel < 3) {
+                switchLevel(state.currentLevel + 1);
+            }
+        }
+
+        // 切換關卡邏輯
+        function switchLevel(lvl) {
+            playSound('click');
+            state.currentLevel = lvl;
+
+            // 隱藏所有關卡，顯示目標關卡
+            [1, 2, 3].forEach(i => {
+                const sec = document.getElementById(`level-${i}`);
+                const btn = document.getElementById(`nav-btn-${i}`);
+                if (i === lvl) {
+                    sec.classList.remove('hidden');
+                    btn.className = 'kid-btn py-2.5 px-2 sm:px-4 rounded-2xl font-black text-sm sm:text-base flex items-center justify-center gap-1.5 bg-amber-400 text-slate-900 border-2 border-amber-500';
+                } else {
+                    sec.classList.add('hidden');
+                    btn.className = 'kid-btn py-2.5 px-2 sm:px-4 rounded-2xl font-black text-sm sm:text-base flex items-center justify-center gap-1.5 bg-slate-100 text-slate-600 border-2 border-slate-300 hover:bg-sky-50';
+                }
+            });
+
+            // 切換後重新調整 Canvas 尺寸並重繪
+            setTimeout(() => {
+                if (lvl === 1) {
+                    resizeCanvas1();
+                    drawLevel1();
+                } else if (lvl === 2) {
+                    resizeCanvas2();
+                    drawLevel2();
+                }
+            }, 30);
+        }
+
+        // ==========================================
+        // 關卡一：【光的直進實驗】邏輯與 Canvas 繪圖
+        // ==========================================
+        const canvas1 = document.getElementById('canvas-level-1');
+        const ctx1 = canvas1.getContext('2d');
+
+        function resizeCanvas1() {
+            const rect = canvas1.parentElement.getBoundingClientRect();
+            canvas1.width = rect.width;
+            canvas1.height = rect.height;
+        }
+
+        function setPipeType(type) {
+            playSound('click');
+            state.pipeType = type;
+            state.laserProgress1 = 0;
+            state.isFiring1 = false;
+            if (state.animId1) cancelAnimationFrame(state.animId1);
+
+            const btnStraight = document.getElementById('btn-pipe-straight');
+            const btnBent = document.getElementById('btn-pipe-bent');
+            const fb = document.getElementById('feedback-1');
+
+            if (type === 'straight') {
+                btnStraight.className = 'kid-btn flex-1 sm:flex-initial py-3 px-5 rounded-2xl font-black text-base bg-sky-500 text-white border-2 border-sky-600 flex items-center justify-center gap-2';
+                btnBent.className = 'kid-btn flex-1 sm:flex-initial py-3 px-5 rounded-2xl font-black text-base bg-slate-200 text-slate-700 border-2 border-slate-300 flex items-center justify-center gap-2';
+                fb.className = 'mb-4 p-3.5 rounded-2xl bg-sky-50 border-2 border-sky-300 text-sky-800 font-bold text-center text-sm sm:text-base';
+                fb.textContent = '已裝上「直線軟管」，快按下「發射光線！」試試看！';
+            } else {
+                btnBent.className = 'kid-btn flex-1 sm:flex-initial py-3 px-5 rounded-2xl font-black text-base bg-sky-500 text-white border-2 border-sky-600 flex items-center justify-center gap-2';
+                btnStraight.className = 'kid-btn flex-1 sm:flex-initial py-3 px-5 rounded-2xl font-black text-base bg-slate-200 text-slate-700 border-2 border-slate-300 flex items-center justify-center gap-2';
+                fb.className = 'mb-4 p-3.5 rounded-2xl bg-amber-50 border-2 border-amber-300 text-amber-800 font-bold text-center text-sm sm:text-base';
+                fb.textContent = '已裝上「彎曲軟管」，猜猜看光線能不能通過呢？';
+            }
+            drawLevel1();
+        }
+
+        function fireLaserLevel1() {
+            if (state.isFiring1) return;
+            playSound('laser');
+            state.isFiring1 = true;
+            state.laserProgress1 = 0;
+
+            function animate1() {
+                state.laserProgress1 += 0.035;
+                if (state.laserProgress1 >= 1) {
+                    state.laserProgress1 = 1;
+                    state.isFiring1 = false;
+                    drawLevel1();
+                    handleLevel1Result();
+                    return;
+                }
+                drawLevel1();
+                state.animId1 = requestAnimationFrame(animate1);
+            }
+            animate1();
+        }
+
+        function handleLevel1Result() {
+            const fb = document.getElementById('feedback-1');
+            if (state.pipeType === 'straight') {
+                playSound('success');
+                earnBadge(1);
+                fb.className = 'mb-4 p-3.5 rounded-2xl bg-emerald-100 border-2 border-emerald-400 text-emerald-900 font-black text-center text-sm sm:text-base';
+                fb.textContent = '🎉 成功照亮目標！光沿著直線前進，順利穿過了直線軟管！';
+                setTimeout(() => {
+                    showModal(
+                        '🔦',
+                        '實驗一成功：光的直進！',
+                        '太棒了！光在空氣中是沿著「直線」前進的，所以可以筆直穿過直線軟管並照亮目標！'
+                    );
+                }, 400);
+            } else {
+                playSound('error');
+                fb.className = 'mb-4 p-3.5 rounded-2xl bg-rose-100 border-2 border-rose-400 text-rose-900 font-black text-center text-sm sm:text-base';
+                fb.textContent = '❌ 光是直線前進的，無法穿過彎曲軟管！（光線在管子轉彎處被管壁擋住了）';
+            }
+        }
+
+        function drawLevel1() {
+            const w = canvas1.width;
+            const h = canvas1.height;
+            ctx1.clearRect(0, 0, w, h);
+
+            // 繪製背景網格點綴
+            ctx1.strokeStyle = 'rgba(255, 255, 255, 0.06)';
+            ctx1.lineWidth = 1;
+            for (let x = 0; x < w; x += 30) {
+                ctx1.beginPath(); ctx1.moveTo(x, 0); ctx1.lineTo(x, h); ctx1.stroke();
+            }
+            for (let y = 0; y < h; y += 30) {
+                ctx1.beginPath(); ctx1.moveTo(0, y); ctx1.lineTo(w, y); ctx1.stroke();
+            }
+
+            const centerY = h * 0.52;
+            const startX = w * 0.16; // 手電筒前端位置
+            const endX = w * 0.82;   // 目標物位置
+            const pipeStart = w * 0.24;
+            const pipeEnd = w * 0.72;
+            const pipeRadius = Math.min(26, h * 0.11);
+
+            // 1. 繪製軟管（半透明外殼讓學生看清內部光線）
+            ctx1.save();
+            ctx1.lineCap = 'round';
+            ctx1.lineJoin = 'round';
+
+            if (state.pipeType === 'straight') {
+                // 直線軟管外層
+                ctx1.strokeStyle = '#38BDF8';
+                ctx1.lineWidth = pipeRadius * 2;
+                ctx1.beginPath();
+                ctx1.moveTo(pipeStart, centerY);
+                ctx1.lineTo(pipeEnd, centerY);
+                ctx1.stroke();
+
+                // 直線軟管內部空腔
+                ctx1.strokeStyle = '#0F172A';
+                ctx1.lineWidth = pipeRadius * 1.45;
+                ctx1.beginPath();
+                ctx1.moveTo(pipeStart, centerY);
+                ctx1.lineTo(pipeEnd, centerY);
+                ctx1.stroke();
+            } else {
+                // 彎曲軟管（向上拱起的 S 型/弧形）
+                const midX = (pipeStart + pipeEnd) / 2;
+                const archY = centerY - h * 0.26;
+
+                ctx1.strokeStyle = '#F472B6';
+                ctx1.lineWidth = pipeRadius * 2;
+                ctx1.beginPath();
+                ctx1.moveTo(pipeStart, centerY);
+                ctx1.quadraticCurveTo(midX, archY, pipeEnd, centerY);
+                ctx1.stroke();
+
+                ctx1.strokeStyle = '#0F172A';
+                ctx1.lineWidth = pipeRadius * 1.45;
+                ctx1.beginPath();
+                ctx1.moveTo(pipeStart, centerY);
+                ctx1.quadraticCurveTo(midX, archY, pipeEnd, centerY);
+                ctx1.stroke();
+            }
+            ctx1.restore();
+
+            // 2. 繪製動態黃色光線
+            if (state.laserProgress1 > 0) {
+                // 計算光線終點：直線可直達 endX；彎曲管會在管壁處被阻擋
+                const maxReachX = state.pipeType === 'straight' ? endX : pipeStart + (pipeEnd - pipeStart) * 0.28;
+                const currentTipX = startX + (maxReachX - startX) * state.laserProgress1;
+
+                ctx1.save();
+                // 光暈外層
+                ctx1.strokeStyle = 'rgba(250, 204, 21, 0.45)';
+                ctx1.lineWidth = 18;
+                ctx1.lineCap = 'round';
+                ctx1.beginPath();
+                ctx1.moveTo(startX, centerY);
+                ctx1.lineTo(currentTipX, centerY);
+                ctx1.stroke();
+
+                // 核心亮黃光束
+                ctx1.strokeStyle = '#FEF08A';
+                ctx1.lineWidth = 7;
+                ctx1.beginPath();
+                ctx1.moveTo(startX, centerY);
+                ctx1.lineTo(currentTipX, centerY);
+                ctx1.stroke();
+
+                // 如果彎曲管被阻擋，畫出撞擊阻擋火花
+                if (state.pipeType === 'bent' && state.laserProgress1 >= 0.95) {
+                    ctx1.fillStyle = '#FB7185';
+                    ctx1.beginPath();
+                    ctx1.arc(maxReachX, centerY, 12, 0, Math.PI * 2);
+                    ctx1.fill();
+
+                    ctx1.fillStyle = '#FFFFFF';
+                    ctx1.font = 'bold 14px "Noto Sans TC"';
+                    ctx1.textAlign = 'center';
+                    ctx1.fillText('💥 光被管壁擋住了！', maxReachX + 20, centerY + 34);
+                }
+                ctx1.restore();
+            }
+
+            // 3. 繪製左側可愛手電筒
+            drawFlashlight(ctx1, startX - 55, centerY, 0);
+
+            // 4. 繪製右側笑臉目標靶
+            const isLit = (state.pipeType === 'straight' && state.laserProgress1 >= 0.98);
+            ctx1.save();
+            ctx1.translate(endX + 25, centerY);
+
+            // 發光光環
+            if (isLit) {
+                const grad = ctx1.createRadialGradient(0, 0, 10, 0, 0, 52);
+                grad.addColorStop(0, 'rgba(250, 204, 21, 0.9)');
+                grad.addColorStop(1, 'rgba(250, 204, 21, 0)');
+                ctx1.fillStyle = grad;
+                ctx1.beginPath();
+                ctx1.arc(0, 0, 52, 0, Math.PI * 2);
+                ctx1.fill();
+            }
+
+            // 靶心圓盤
+            ctx1.fillStyle = isLit ? '#FACC15' : '#475569';
+            ctx1.strokeStyle = isLit ? '#FEF08A' : '#94A3B8';
+            ctx1.lineWidth = 4;
+            ctx1.beginPath();
+            ctx1.arc(0, 0, 28, 0, Math.PI * 2);
+            ctx1.fill();
+            ctx1.stroke();
+
+            // 表情符號
+            ctx1.font = '28px sans-serif';
+            ctx1.textAlign = 'center';
+            ctx1.textBaseline = 'middle';
+            ctx1.fillText(isLit ? '😆' : '😴', 0, 2);
+
+            ctx1.fillStyle = '#E2E8F0';
+            ctx1.font = 'bold 13px "Noto Sans TC"';
+            ctx1.fillText(isLit ? '照亮成功！' : '等待光照', 0, 44);
+            ctx1.restore();
+        }
+
+        // 共用繪製手電筒函式
+        function drawFlashlight(ctx, x, y, angleRad) {
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.rotate(angleRad);
+
+            // 手電筒握把
+            ctx.fillStyle = '#F97316';
+            ctx.strokeStyle = '#FFEDD5';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.roundRect(-25, -14, 48, 28, 6);
+            ctx.fill();
+            ctx.stroke();
+
+            // 手電筒燈頭
+            ctx.fillStyle = '#FACC15';
+            ctx.beginPath();
+            ctx.moveTo(23, -14);
+            ctx.lineTo(38, -22);
+            ctx.lineTo(38, 22);
+            ctx.lineTo(23, 14);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+
+            // 開關按鈕
+            ctx.fillStyle = '#38BDF8';
+            ctx.fillRect(-5, -17, 12, 4);
+
+            ctx.restore();
+        }
+
+        // ==========================================
+        // 關卡二：【鏡子反射挑戰】物理光線與互動
+        // ==========================================
+        const canvas2 = document.getElementById('canvas-level-2');
+        const ctx2 = canvas2.getContext('2d');
+        const slider2 = document.getElementById('mirror-slider');
+
+        function resizeCanvas2() {
+            const rect = canvas2.parentElement.getBoundingClientRect();
+            canvas2.width = rect.width;
+            canvas2.height = rect.height;
+        }
+
+        slider2.addEventListener('input', (e) => {
+            state.mirrorAngleDeg = parseInt(e.target.value, 10);
+            document.getElementById('mirror-deg-label').textContent = `${state.mirrorAngleDeg}°`;
+            drawLevel2();
+        });
+
+        function resetLevel2() {
+            playSound('click');
+            state.mirrorAngleDeg = -35;
+            state.level2Solved = false;
+            slider2.value = -35;
+            document.getElementById('mirror-deg-label').textContent = `-35°`;
+            drawLevel2();
+        }
+
+        // 支援直接在 Canvas 上用滑鼠或手指拖曳旋轉鏡子
+        function handlePointerRotate(clientX, clientY) {
+            const rect = canvas2.getBoundingClientRect();
+            const px = clientX - rect.left;
+            const py = clientY - rect.top;
+            const mirrorX = canvas2.width * 0.5;
+            const mirrorY = canvas2.height * 0.68;
+
+            const dx = px - mirrorX;
+            const dy = py - mirrorY;
+            let deg = Math.round(Math.atan2(dy, dx) * 180 / Math.PI);
+            // 限制在合理旋轉範圍內
+            if (deg > 90) deg -= 180;
+            if (deg < -90) deg += 180;
+            deg = Math.max(-65, Math.min(25, deg));
+
+            state.mirrorAngleDeg = deg;
+            slider2.value = deg;
+            document.getElementById('mirror-deg-label').textContent = `${deg}°`;
+            drawLevel2();
+        }
+
+        canvas2.addEventListener('mousedown', (e) => {
+            state.isDraggingMirror = true;
+            handlePointerRotate(e.clientX, e.clientY);
+        });
+        window.addEventListener('mousemove', (e) => {
+            if (state.isDraggingMirror && state.currentLevel === 2) {
+                handlePointerRotate(e.clientX, e.clientY);
+            }
+        });
+        window.addEventListener('mouseup', () => {
+            state.isDraggingMirror = false;
+        });
+
+        canvas2.addEventListener('touchstart', (e) => {
+            state.isDraggingMirror = true;
+            if (e.touches.length > 0) {
+                handlePointerRotate(e.touches[0].clientX, e.touches[0].clientY);
+            }
+        }, { passive: true });
+        canvas2.addEventListener('touchmove', (e) => {
+            if (state.isDraggingMirror && e.touches.length > 0) {
+                handlePointerRotate(e.touches[0].clientX, e.touches[0].clientY);
+            }
+        }, { passive: true });
+        window.addEventListener('touchend', () => {
+            state.isDraggingMirror = false;
+        });
+
+        function drawLevel2() {
+            const w = canvas2.width;
+            const h = canvas2.height;
+            ctx2.clearRect(0, 0, w, h);
+
+            // 背景裝飾網格
+            ctx2.strokeStyle = 'rgba(255, 255, 255, 0.06)';
+            ctx2.lineWidth = 1;
+            for (let x = 0; x < w; x += 30) {
+                ctx2.beginPath(); ctx2.moveTo(x, 0); ctx2.lineTo(x, h); ctx2.stroke();
+            }
+            for (let y = 0; y < h; y += 30) {
+                ctx2.beginPath(); ctx2.moveTo(0, y); ctx2.lineTo(w, y); ctx2.stroke();
+            }
+
+            // 關鍵座標設定
+            const sourceX = w * 0.14;
+            const sourceY = h * 0.25;
+            const mirrorX = w * 0.50;
+            const mirrorY = h * 0.68;
+            const targetX = w * 0.84;
+            const targetY = h * 0.24;
+
+            // 入射光方向向量 (由光源射向鏡子中心)
+            const incDx = mirrorX - sourceX;
+            const incDy = mirrorY - sourceY;
+            const incLen = Math.hypot(incDx, incDy);
+            const ix = incDx / incLen;
+            const iy = incDy / incLen;
+
+            // 鏡面法線向量 (鏡面角度為 state.mirrorAngleDeg，法線朝向鏡面上方即 -90 度方向)
+            const mirrorRad = state.mirrorAngleDeg * Math.PI / 180;
+            const normalRad = mirrorRad - Math.PI / 2;
+            const nx = Math.cos(normalRad);
+            const ny = Math.sin(normalRad);
+
+            // 計算入射光與法線的夾角（入射角）
+            // 入射向量從鏡面往光源方向為 (-ix, -iy)
+            const dot = (-ix) * nx + (-iy) * ny;
+            const clampedDot = Math.max(-1, Math.min(1, dot));
+            const incidenceAngleRad = Math.acos(clampedDot);
+            const incidenceAngleDeg = Math.round(incidenceAngleRad * 180 / Math.PI);
+
+            // 更新畫面上的角度數據
+            document.getElementById('angle-inc-display').textContent = `${incidenceAngleDeg}°`;
+            document.getElementById('angle-ref-display').textContent = `${incidenceAngleDeg}°`;
+
+            // 向量反射公式：R = I - 2(I·N)N
+            const iDotN = ix * nx + iy * ny;
+            const rx = ix - 2 * iDotN * nx;
+            const ry = iy - 2 * iDotN * ny;
+
+            // 計算反射光線終點，並檢查是否命中目標物（小熊）
+            const rayMaxLen = Math.max(w, h) * 1.2;
+            let refEndX = mirrorX + rx * rayMaxLen;
+            let refEndY = mirrorY + ry * rayMaxLen;
+            let isHitTarget = false;
+
+            // 計算點 (targetX, targetY) 到反射射線的最短距離
+            const toTargetX = targetX - mirrorX;
+            const toTargetY = targetY - mirrorY;
+            const proj = toTargetX * rx + toTargetY * ry; // 投影長度
+            if (proj > 0 && dot > 0.05) { // 確保光線射在鏡子正面且朝向目標前方
+                const closestX = mirrorX + rx * proj;
+                const closestY = mirrorY + ry * proj;
+                const distToTarget = Math.hypot(targetX - closestX, targetY - closestY);
+                if (distToTarget < 34) {
+                    isHitTarget = true;
+                    refEndX = targetX;
+                    refEndY = targetY;
+                }
+            }
+
+            // 1. 繪製法線（虛線）與角度弧線，幫助小朋友理解「入射角＝反射角」
+            if (dot > 0.05) {
+                ctx2.save();
+                ctx2.strokeStyle = 'rgba(255, 255, 255, 0.45)';
+                ctx2.setLineDash([6, 6]);
+                ctx2.lineWidth = 2;
+                ctx2.beginPath();
+                ctx2.moveTo(mirrorX, mirrorY);
+                ctx2.lineTo(mirrorX + nx * 110, mirrorY + ny * 110);
+                ctx2.stroke();
+
+                ctx2.fillStyle = 'rgba(255, 255, 255, 0.75)';
+                ctx2.font = 'bold 12px "Noto Sans TC"';
+                ctx2.fillText('法線', mirrorX + nx * 118 - 12, mirrorY + ny * 118);
+                ctx2.restore();
+            }
+
+            // 2. 繪製入射光線（光源 -> 鏡面中心）
+            ctx2.save();
+            ctx2.strokeStyle = 'rgba(250, 204, 21, 0.35)';
+            ctx2.lineWidth = 14;
+            ctx2.beginPath();
+            ctx2.moveTo(sourceX, sourceY);
+            ctx2.lineTo(mirrorX, mirrorY);
+            ctx2.stroke();
+
+            ctx2.strokeStyle = '#FACC15';
+            ctx2.lineWidth = 5;
+            ctx2.beginPath();
+            ctx2.moveTo(sourceX, sourceY);
+            ctx2.lineTo(mirrorX, mirrorY);
+            ctx2.stroke();
+            ctx2.restore();
+
+            // 3. 繪製反射光線（僅當光線射向鏡面正面時）
+            if (dot > 0.05) {
+                ctx2.save();
+                ctx2.strokeStyle = isHitTarget ? 'rgba(52, 211, 153, 0.45)' : 'rgba(56, 189, 248, 0.35)';
+                ctx2.lineWidth = 14;
+                ctx2.beginPath();
+                ctx2.moveTo(mirrorX, mirrorY);
+                ctx2.lineTo(refEndX, refEndY);
+                ctx2.stroke();
+
+                ctx2.strokeStyle = isHitTarget ? '#34D399' : '#38BDF8';
+                ctx2.lineWidth = 5;
+                ctx2.beginPath();
+                ctx2.moveTo(mirrorX, mirrorY);
+                ctx2.lineTo(refEndX, refEndY);
+                ctx2.stroke();
+                ctx2.restore();
+            }
+
+            // 4. 繪製平面鏡
+            ctx2.save();
+            ctx2.translate(mirrorX, mirrorY);
+            ctx2.rotate(mirrorRad);
+
+            const mirrorHalfLen = Math.min(75, w * 0.14);
+            // 鏡子背面底座（深藍色厚實邊框）
+            ctx2.fillStyle = '#0284C7';
+            ctx2.beginPath();
+            ctx2.roundRect(-mirrorHalfLen, 0, mirrorHalfLen * 2, 12, 4);
+            ctx2.fill();
+
+            // 鏡子反光鏡面（亮銀色）
+            ctx2.fillStyle = '#E0F2FE';
+            ctx2.beginPath();
+            ctx2.roundRect(-mirrorHalfLen, -5, mirrorHalfLen * 2, 6, 3);
+            ctx2.fill();
+
+            // 鏡子中心旋轉軸心點
+            ctx2.fillStyle = '#FACC15';
+            ctx2.beginPath();
+            ctx2.arc(0, 4, 7, 0, Math.PI * 2);
+            ctx2.fill();
+            ctx2.restore();
+
+            // 5. 繪製光源（手電筒）
+            const incAngle = Math.atan2(incDy, incDx);
+            drawFlashlight(ctx2, sourceX, sourceY, incAngle);
+
+            // 6. 繪製右上角小熊目標物
+            ctx2.save();
+            ctx2.translate(targetX, targetY);
+
+            if (isHitTarget) {
+                const grad = ctx2.createRadialGradient(0, 0, 8, 0, 0, 55);
+                grad.addColorStop(0, 'rgba(52, 211, 153, 0.95)');
+                grad.addColorStop(1, 'rgba(52, 211, 153, 0)');
+                ctx2.fillStyle = grad;
+                ctx2.beginPath();
+                ctx2.arc(0, 0, 55, 0, Math.PI * 2);
+                ctx2.fill();
+            }
+
+            ctx2.fillStyle = isHitTarget ? '#FEF08A' : '#334155';
+            ctx2.strokeStyle = isHitTarget ? '#34D399' : '#64748B';
+            ctx2.lineWidth = 4;
+            ctx2.beginPath();
+            ctx2.arc(0, 0, 30, 0, Math.PI * 2);
+            ctx2.fill();
+            ctx2.stroke();
+
+            ctx2.font = '32px sans-serif';
+            ctx2.textAlign = 'center';
+            ctx2.textBaseline = 'middle';
+            ctx2.fillText('🧸', 0, 2);
+
+            ctx2.fillStyle = isHitTarget ? '#6EE7B7' : '#CBD5E1';
+            ctx2.font = 'bold 13px "Noto Sans TC"';
+            ctx2.fillText(isHitTarget ? '小熊被照亮啦！' : '目標：小熊', 0, 46);
+            ctx2.restore();
+
+            // 首次成功照亮小熊時觸發過關獎勵
+            if (isHitTarget && !state.level2Solved) {
+                state.level2Solved = true;
+                state.isDraggingMirror = false;
+                playSound('success');
+                earnBadge(2);
+                setTimeout(() => {
+                    showModal(
+                        '🧸',
+                        '挑戰二成功：光線反射高手！',
+                        `太厲害了！你成功調整鏡子角度，讓「入射角 (${incidenceAngleDeg}°) ＝ 反射角 (${incidenceAngleDeg}°)」，順利把光線反射到小熊身上！`
+                    );
+                }, 350);
+            }
+        }
+
+        // ==========================================
+        // 關卡三：【光學應用連連看】分類互動邏輯
+        // ==========================================
+        const opticalCardsData = [
+            {
+                id: 'vest',
+                emoji: '🦺',
+                title: '反光背心',
+                type: 'reflection',
+                explanation: '答對了！「反光背心」表面有特殊反光材質，能把車燈的光線「反射」回駕駛人眼中，保護夜間安全！'
+            },
+            {
+                id: 'kaleidoscope',
+                emoji: '🔭',
+                title: '萬花筒',
+                type: 'reflection',
+                explanation: '答對了！「萬花筒」裡面有三片鏡子，利用光的「多次反射」變出對稱又美麗的圖案喔！'
+            },
+            {
+                id: 'forest',
+                emoji: '🌲',
+                title: '樹林光束',
+                type: 'straight',
+                explanation: '答對了！陽光穿過樹葉縫隙形成筆直的光束，這正是「光的直進」最美麗的自然現象！'
+            },
+            {
+                id: 'mirror',
+                emoji: '🚗',
+                title: '汽車後視鏡',
+                type: 'reflection',
+                explanation: '答對了！「汽車後視鏡」利用鏡面把後方車輛的光線「反射」到駕駛眼睛裡，讓開車更安全！'
+            },
+            {
+                id: 'shadow',
+                emoji: '👥',
+                title: '影子',
+                type: 'straight',
+                explanation: '答對了！因為「光是直線前進的」，當光線被不透明的身體擋住無法轉彎，後方就會形成「影子」喔！'
+            }
+        ];
+
+        function initLevel3() {
+            state.selectedCardId = null;
+            state.matchedCount = 0;
+            document.getElementById('match-progress').textContent = '0';
+
+            const pool = document.getElementById('cards-pool');
+            pool.innerHTML = '';
+
+            // 隨機洗牌卡片順序
+            const shuffled = [...opticalCardsData].sort(() => Math.random() - 0.5);
+
+            shuffled.forEach(card => {
+                const btn = document.createElement('button');
+                btn.id = `card-${card.id}`;
+                btn.onclick = () => selectCard(card.id);
+                btn.className = 'kid-btn bg-white hover:bg-amber-100 border-3 border-slate-300 rounded-2xl p-3 flex flex-col items-center justify-center gap-1.5 shadow-sm';
+                btn.innerHTML = `
+                    <span class="text-3xl sm:text-4xl">${card.emoji}</span>
+                    <span class="font-black text-slate-800 text-sm sm:text-base">${card.title}</span>
+                `;
+                pool.appendChild(btn);
+            });
+
+            // 清空兩個分類箱
+            document.getElementById('bucket-straight').innerHTML = '<span class="text-amber-600/60 text-sm font-bold placeholder-text">點擊此處放入卡片</span>';
+            document.getElementById('bucket-reflection').innerHTML = '<span class="text-sky-600/60 text-sm font-bold placeholder-text">點擊此處放入卡片</span>';
+
+            updateDoctorFeedback('🦉', '貓頭鷹博士：請先點選一張上方的生活卡片，再選擇下面的分類箱喔！', 'sky');
+        }
+
+        function selectCard(cardId) {
+            playSound('click');
+            state.selectedCardId = cardId;
+
+            // 更新卡片選取視覺外框
+            opticalCardsData.forEach(c => {
+                const el = document.getElementById(`card-${c.id}`);
+                if (el && !el.disabled) {
+                    if (c.id === cardId) {
+                        el.className = 'kid-btn bg-amber-200 border-4 border-amber-500 rounded-2xl p-3 flex flex-col items-center justify-center gap-1.5 scale-105 ring-4 ring-amber-300';
+                    } else {
+                        el.className = 'kid-btn bg-white hover:bg-amber-100 border-3 border-slate-300 rounded-2xl p-3 flex flex-col items-center justify-center gap-1.5 shadow-sm';
+                    }
+                }
+            });
+
+            const card = opticalCardsData.find(c => c.id === cardId);
+            updateDoctorFeedback('🤔', `你選了「${card.emoji} ${card.title}」，請問它是利用「光的直進」還是「光的反射」呢？請點擊下方分類箱！`, 'amber');
+        }
+
+        function classifyCard(targetCategory) {
+            if (!state.selectedCardId) {
+                playSound('error');
+                updateDoctorFeedback('💡', '請先點選上方的一張「生活現象卡片」，再來點分類箱喔！', 'rose');
+                return;
+            }
+
+            const card = opticalCardsData.find(c => c.id === state.selectedCardId);
+            if (!card) return;
+
+            if (card.type === targetCategory) {
+                // 分類正確！
+                playSound('success');
+                const cardEl = document.getElementById(`card-${card.id}`);
+                cardEl.disabled = true;
+                cardEl.className = 'opacity-35 bg-slate-100 border-2 border-slate-200 rounded-2xl p-3 flex flex-col items-center justify-center gap-1.5 cursor-not-allowed';
+
+                // 將小標籤加入對應的分類箱
+                const bucket = document.getElementById(`bucket-${targetCategory}`);
+                const placeholder = bucket.querySelector('.placeholder-text');
+                if (placeholder) placeholder.remove();
+
+                const tag = document.createElement('span');
+                tag.className = 'pop-in bg-white px-3 py-1.5 rounded-xl font-black text-sm shadow border-2 border-emerald-400 text-slate-800 flex items-center gap-1';
+                tag.innerHTML = `✅ ${card.emoji} ${card.title}`;
+                bucket.appendChild(tag);
+
+                state.selectedCardId = null;
+                state.matchedCount += 1;
+                document.getElementById('match-progress').textContent = state.matchedCount;
+
+                updateDoctorFeedback('🎉', card.explanation, 'emerald');
+
+                // 全部 5 張都分類完成
+                if (state.matchedCount === opticalCardsData.length) {
+                    earnBadge(3);
+                    setTimeout(() => {
+                        showModal(
+                            '🎓',
+                            '恭喜成為光學小博士！',
+                            '你已經完全掌握國小四年級自然科「光的直進」與「光的反射」所有觀念，集滿三顆榮譽星星勳章囉！',
+                            false
+                        );
+                    }, 700);
+                }
+            } else {
+                // 分類錯誤，給予引導提示
+                playSound('error');
+                const hint = card.type === 'straight'
+                    ? `再想一想喔！「${card.title}」是因為光線筆直前進、無法轉彎才產生的現象喔！`
+                    : `再想一想喔！「${card.title}」需要光滑的表面把光線彈回來才能發揮作用喔！`;
+                updateDoctorFeedback('🧐', hint, 'rose');
+            }
+        }
+
+        function updateDoctorFeedback(emoji, text, colorTheme) {
+            const box = document.getElementById('feedback-3');
+            const themes = {
+                sky: 'bg-sky-50 border-sky-200 text-slate-700',
+                amber: 'bg-amber-50 border-amber-300 text-amber-900',
+                emerald: 'bg-emerald-50 border-emerald-400 text-emerald-900',
+                rose: 'bg-rose-50 border-rose-300 text-rose-900'
+            };
+            box.className = `mb-5 p-4 rounded-2xl border-2 font-bold text-sm sm:text-base flex items-center gap-3 min-h-[72px] transition-all ${themes[colorTheme]}`;
+            box.innerHTML = `<span class="text-3xl shrink-0">${emoji}</span><span>${text}</span>`;
+        }
+
+        // ==========================================
+        // 視窗載入與 RWD 尺寸自動適應
+        // ==========================================
+        window.addEventListener('resize', () => {
+            if (state.currentLevel === 1) {
+                resizeCanvas1();
+                drawLevel1();
+            } else if (state.currentLevel === 2) {
+                resizeCanvas2();
+                drawLevel2();
+            }
+        });
+
+        window.onload = function () {
+            resizeCanvas1();
+            drawLevel1();
+            initLevel3();
+        };
+    </script>
+</body>
+</html>
