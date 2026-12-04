@@ -1,0 +1,2755 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="sticker">
+  <title>光影特攻隊：探索光的奧秘｜國小四年級自然科互動遊戲</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=DM+Sans:ital,opsz,wght@0,9..40,400..900;1,9..40,400..900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Sticker style tokens */
+      --background: #fef7ff;
+      --surface-container-low: #ffffff;
+      --surface-container: #f8eef8;
+      --surface-container-high: #f2e8f2;
+
+      --on-surface: #2e1a28;
+      --on-surface-variant: #604868;
+
+      --outline: #907898;
+      --outline-variant: #dcc8e0;
+
+      --primary: #c2207f;
+      --on-primary: #ffffff;
+      --primary-container: #f080c0;
+      --on-primary-container: #2e1a28;
+      --secondary: #7c52aa;
+      --on-secondary: #ffffff;
+      --secondary-container: #eadcf8;
+      --tertiary: #0096cc;
+      --tertiary-container: #d8f3fc;
+      --error: #c53030;
+      --on-error: #ffffff;
+      --error-container: #fde8e8;
+
+      --data-1: #c2207f;
+      --data-2: #7c52aa;
+      --data-3: #0096cc;
+      --data-4: #d96a00;
+      --data-context: #c8b8d0;
+
+      --font-headline: 'Noto Sans TC', 'DM Sans', sans-serif;
+      --font-body: 'Noto Sans TC', 'DM Sans', sans-serif;
+      --font-label: 'Noto Sans TC', 'DM Sans', sans-serif;
+
+      --rounded: 1rem;
+      --rounded-lg: 2rem;
+      --rounded-full: 9999px;
+
+      --shadow-pink: 0 4px 16px rgb(224 64 160 / 0.2);
+      --shadow-pink-deep: 0 10px 28px rgb(224 64 160 / 0.32);
+      --shadow-grape: 0 4px 16px rgb(124 82 170 / 0.2);
+      --shadow-grape-deep: 0 10px 26px rgb(124 82 170 / 0.3);
+      --shadow-sky: 0 4px 16px rgb(0 150 204 / 0.2);
+      --shadow-sky-deep: 0 10px 26px rgb(0 150 204 / 0.3);
+      --pop-scale: scale(1.03);
+      --lift: translateY(-4px);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+      /* 2. Optics laboratory chamber & illustration tokens */
+      --lab-bg: #261421;
+      --lab-bg-deep: #180b14;
+      --lab-surface: #3b2234;
+      --lab-grid: #533349;
+      --lab-text: #fef7ff;
+      --lab-muted: #d6bfd3;
+      --lab-beam-gold: #ffd166;
+      --lab-beam-laser: #ff5ca8;
+      --lab-beam-hit: #3ee68a;
+      --lab-pipe-outer: #9c82a8;
+      --lab-pipe-inner: #1b0d17;
+      --lab-pipe-rib: #7c5e8a;
+      --lab-mirror: #7ee8fa;
+      --lab-mirror-edge: #ffffff;
+      --lab-mirror-back: #6f547a;
+      --lab-rough: #d9a066;
+      --lab-wall: #785a82;
+      --lab-wall-brick: #5e4268;
+      --lab-shadow: #120810;
+      --lab-glass: #bceeff;
+      --lab-ground: #4b2d42;
+      --lab-sky-day: #e0f5ff;
+      --lab-sky-night: #1f1938;
+      --lab-vest-neon: #d8f848;
+      --lab-sun-gold: #ffb703;
+      --lab-leaf: #2ea86b;
+      --lab-cone: #f26419;
+
+      /* 3. Shared Foundation Tokens */
+      --positive: #15803d;
+      --positive-container: #dcfce7;
+      --warning: #b45309;
+      --warning-container: #fef3c7;
+      --focus: var(--primary);
+
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography helpers */
+    .display-title {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      letter-spacing: 0;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .display-title em {
+      font-style: normal;
+      color: var(--primary);
+    }
+    .section-heading {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      letter-spacing: 0;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .sub-heading {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.35;
+      letter-spacing: 0;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .kicker-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      letter-spacing: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Sticker Cards */
+    .sticker-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-lg);
+    }
+    .sticker-card.sky { box-shadow: var(--shadow-sky); }
+    .sticker-card.grape { box-shadow: var(--shadow-grape); }
+    .hero-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-lg) var(--space-xl);
+    }
+
+    /* Buttons & Pills */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      min-width: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border: none;
+      border-radius: var(--rounded-full);
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+      user-select: none;
+    }
+    .btn:hover:not(:disabled) { transform: var(--pop-scale); }
+    .btn:active:not(:disabled) { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.48; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .btn-primary:hover:not(:disabled) { box-shadow: var(--shadow-pink-deep); }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+    .btn-secondary:hover:not(:disabled) { box-shadow: var(--shadow-grape-deep); }
+
+    .btn-surface {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      box-shadow: var(--shadow-grape);
+    }
+    .btn-surface.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--primary);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .btn-danger-armed {
+      background: var(--error);
+      color: var(--on-error);
+      box-shadow: var(--shadow-pink);
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-size: var(--label-size);
+      font-weight: 700;
+      line-height: 1.4;
+    }
+    .badge-pill.grape {
+      background: var(--secondary-container);
+      color: var(--secondary);
+    }
+    .badge-pill.sky {
+      background: var(--tertiary-container);
+      color: var(--on-surface);
+    }
+    .badge-pill.positive {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+    .badge-pill.warning {
+      background: var(--warning-container);
+      color: var(--warning);
+    }
+
+    /* Header Layout */
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .hero-brand {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .hero-subtitle {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 60ch;
+    }
+    .hero-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Progress Bar */
+    .mission-progress-wrap {
+      margin-top: var(--space-md);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: var(--space-md);
+      background: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+    }
+    .progress-track {
+      height: 14px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-bounce);
+    }
+    .star-counter {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-weight: 900;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    /* Mission Tabs Segmented Track */
+    .mission-nav {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+      background: var(--surface-container-high);
+      padding: var(--space-sm);
+      border-radius: var(--rounded-full);
+    }
+    .mission-tab {
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      border: none;
+      border-radius: var(--rounded-full);
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .mission-tab:hover {
+      transform: var(--pop-scale);
+      color: var(--on-surface);
+    }
+    .mission-tab.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .tab-star-count {
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      color: var(--primary);
+      font-size: var(--label-size);
+      font-weight: 900;
+    }
+    .mission-tab.is-active .tab-star-count {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Mission Panels */
+    .mission-panel {
+      display: none;
+      gap: var(--space-lg);
+      animation: popIn var(--dur-long) var(--ease-out);
+    }
+    .mission-panel.is-active {
+      display: grid;
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Lab Layout Grid */
+    .lab-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .lab-stage-box {
+      background: var(--lab-bg);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      position: relative;
+      overflow: hidden;
+      min-height: 310px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .lab-stage-box.tall {
+      min-height: 390px;
+    }
+    .lab-stage-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      color: var(--lab-text);
+    }
+    .lab-status-pill {
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--lab-surface);
+      color: var(--lab-text);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+    .lab-status-pill.success {
+      background: var(--positive);
+      color: var(--on-primary);
+    }
+    .lab-status-pill.blocked {
+      background: var(--warning);
+      color: var(--on-primary);
+    }
+
+    .svg-stage {
+      width: 100%;
+      height: auto;
+      display: block;
+      user-select: none;
+      touch-action: manipulation;
+    }
+
+    /* Form Controls & Sliders */
+    .control-stack {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .control-group {
+      display: grid;
+      gap: var(--space-xs);
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+    }
+    .control-label {
+      font-weight: 700;
+      font-size: var(--body-size);
+      color: var(--on-surface);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-xs);
+    }
+    .pill-choice {
+      flex: 1 1 auto;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .pill-choice:hover { transform: var(--pop-scale); }
+    .pill-choice.is-selected {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      border-color: var(--secondary);
+      box-shadow: var(--shadow-grape);
+    }
+
+    .slider-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-top: var(--space-xs);
+    }
+    .step-btn {
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: var(--rounded-full);
+      border: none;
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: var(--shadow-grape);
+      transition: transform var(--dur-short) var(--ease-bounce);
+    }
+    .step-btn:hover { transform: var(--pop-scale); }
+    .step-btn:active { transform: scale(0.95); }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 12px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-high);
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 28px;
+      height: 28px;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      box-shadow: var(--shadow-pink);
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-bounce);
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 28px;
+      height: 28px;
+      border: none;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      box-shadow: var(--shadow-pink);
+      cursor: pointer;
+    }
+
+    /* Live Feedback Banner */
+    .feedback-box {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .feedback-box.positive {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+    .feedback-box.warning {
+      background: var(--warning-container);
+      color: var(--warning);
+    }
+    .feedback-box p { margin: 0; }
+
+    /* Checkpoint Mini Quiz */
+    .checkpoint-card {
+      margin-top: var(--space-md);
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .quiz-opt-btn {
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt-btn:hover { transform: var(--pop-scale); }
+    .quiz-opt-btn.is-correct {
+      background: var(--positive);
+      border-color: var(--positive);
+      color: var(--on-primary);
+    }
+    .quiz-opt-btn.is-wrong {
+      background: var(--error);
+      border-color: var(--error);
+      color: var(--on-error);
+    }
+
+    /* Mission 2 Stage Selector */
+    .stage-selector {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .stage-btn {
+      min-height: 52px;
+      padding: var(--space-sm) var(--space-md);
+      border: none;
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      box-shadow: var(--shadow-sky);
+      transition: transform var(--dur-short) var(--ease-bounce);
+    }
+    .stage-btn:hover { transform: var(--lift); }
+    .stage-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink-deep);
+    }
+
+    /* Mission 3 Card Grid */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .app-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .app-card:nth-child(3n+2) { box-shadow: var(--shadow-sky); }
+    .app-card:nth-child(3n+3) { box-shadow: var(--shadow-grape); }
+    .app-card:hover { transform: var(--lift); }
+    .app-card:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+    .card-illust-wrap {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 132px;
+    }
+    .card-illust-wrap.night {
+      background: var(--lab-bg);
+    }
+    .card-secret {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .card-secret[hidden] { display: none; }
+
+    /* Mission 3 Quiz Arena */
+    .quiz-arena {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+      gap: var(--space-lg);
+      align-items: center;
+    }
+    .quiz-deck-choices {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .quiz-deck-btn {
+      min-height: 54px;
+      padding: var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      box-shadow: var(--shadow-grape);
+      transition: transform var(--dur-short) var(--ease-bounce);
+    }
+    .quiz-deck-btn:hover:not(:disabled) { transform: var(--pop-scale); }
+    .quiz-deck-btn.is-correct {
+      background: var(--positive);
+      border-color: var(--positive);
+      color: var(--on-primary);
+    }
+    .quiz-deck-btn.is-wrong {
+      background: var(--error);
+      border-color: var(--error);
+      color: var(--on-error);
+    }
+
+    /* Animated Light Beam Pulse */
+    @keyframes beamDash {
+      to { stroke-dashoffset: -36; }
+    }
+    .beam-flow {
+      stroke-dasharray: 10 8;
+      animation: beamDash 0.8s linear infinite;
+    }
+
+    /* Container Queries & Responsive */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 520px) {
+      .lab-split { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 860px) {
+      .lab-split,
+      .quiz-arena {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-md);
+      }
+      .hero-card,
+      .sticker-card {
+        padding: var(--space-md);
+      }
+      .mission-nav {
+        grid-template-columns: 1fr;
+        border-radius: var(--rounded);
+      }
+      .mission-progress-wrap {
+        grid-template-columns: 1fr;
+        border-radius: var(--rounded);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- Hero & Mission Control -->
+    <header class="hero-card">
+      <div class="hero-top">
+        <div class="hero-brand">
+          <span class="kicker-label">
+            <i data-lucide="sparkles" aria-hidden="true" width="16" height="16"></i>
+            四年級自然科 4-2 互動實驗室
+          </span>
+          <h1 class="display-title">光影特攻隊：探索光的<em>奧秘</em></h1>
+          <p class="hero-subtitle">動手操作排水軟管、陽光角度與魔法鏡子，破解「光的直進」與「光的反射」任務，收集全部 9 顆特攻隊星星！</p>
+        </div>
+        <div class="hero-controls">
+          <button type="button" id="btn-sound" class="btn btn-secondary" onclick="toggleSound()">
+            <i data-lucide="volume-2" aria-hidden="true" width="20" height="20"></i>
+            <span id="sound-label">音效：開啟</span>
+          </button>
+          <button type="button" id="btn-reset" class="btn btn-ghost" onclick="handleResetProgress(this)">
+            <i data-lucide="rotate-ccw" aria-hidden="true" width="18" height="18"></i>
+            <span>重設進度</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="mission-progress-wrap" aria-label="特攻隊任務進度">
+        <div class="progress-track">
+          <div id="overall-progress-fill" class="progress-fill"></div>
+        </div>
+        <div class="star-counter tabular">
+          <i data-lucide="star" aria-hidden="true" width="20" height="20"></i>
+          <span id="overall-star-text">已收集 0 / 9 顆星</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- 3 Mission Tabs -->
+    <nav class="mission-nav" aria-label="關卡切換">
+      <button type="button" id="tab-m1" class="mission-tab is-active" onclick="switchMission(1)">
+        <i data-lucide="flashlight" aria-hidden="true" width="20" height="20"></i>
+        <span>關卡 1：光的直進與影子</span>
+        <span id="tab-m1-stars" class="tab-star-count tabular">0/3</span>
+      </button>
+      <button type="button" id="tab-m2" class="mission-tab" onclick="switchMission(2)">
+        <i data-lucide="orbit" aria-hidden="true" width="20" height="20"></i>
+        <span>關卡 2：光的反射大挑戰</span>
+        <span id="tab-m2-stars" class="tab-star-count tabular">0/3</span>
+      </button>
+      <button type="button" id="tab-m3" class="mission-tab" onclick="switchMission(3)">
+        <i data-lucide="layers" aria-hidden="true" width="20" height="20"></i>
+        <span>關卡 3：聲光應用互動卡牌</span>
+        <span id="tab-m3-stars" class="tab-star-count tabular">0/3</span>
+      </button>
+    </nav>
+
+    <!-- MISSION 1: 光的直進與影子 -->
+    <section id="panel-m1" class="mission-panel is-active" aria-label="關卡一：光的直進與影子">
+      <!-- Experiment 1A: 排水軟管光線測試 -->
+      <article class="sticker-card card-wrapper">
+        <div class="hero-top" style="margin-bottom: var(--space-md);">
+          <div>
+            <span class="badge-pill">實驗 1A｜課本軟管實驗</span>
+            <h2 class="section-heading" style="margin-top: var(--space-xs);">排水軟管光線測試：光會轉彎嗎？</h2>
+          </div>
+          <span id="m1a-star-badge" class="badge-pill grape">任務未完成</span>
+        </div>
+
+        <div class="lab-split">
+          <div class="lab-stage-box">
+            <div class="lab-stage-header">
+              <span class="kicker-label" style="color: var(--lab-text);">
+                <i data-lucide="flask-conical" aria-hidden="true" width="16" height="16"></i>
+                暗室實驗槽（30 公分排水軟管）
+              </span>
+              <span id="m1a-stage-status" class="lab-status-pill success">光線直線穿過軟管！</span>
+            </div>
+
+            <svg id="svg-hose" class="svg-stage" viewBox="0 0 640 280" role="img" aria-label="排水軟管與光源實驗模擬圖">
+              <rect x="0" y="0" width="640" height="280" rx="16" fill="var(--lab-bg-deep)" />
+              <g id="hose-grid" stroke="var(--lab-grid)" stroke-width="1" opacity="0.45">
+                <line x1="0" y1="70" x2="640" y2="70" />
+                <line x1="0" y1="140" x2="640" y2="140" />
+                <line x1="0" y1="210" x2="640" y2="210" />
+                <line x1="160" y1="0" x2="160" y2="280" />
+                <line x1="320" y1="0" x2="320" y2="280" />
+                <line x1="480" y1="0" x2="480" y2="280" />
+              </g>
+
+              <!-- Right-side observation screen -->
+              <rect x="556" y="42" width="24" height="196" rx="10" fill="var(--lab-surface)" />
+              <circle id="hose-screen-glow" cx="568" cy="140" r="28" fill="var(--lab-beam-gold)" opacity="0.9" />
+              <text x="568" y="258" text-anchor="middle" fill="var(--lab-muted)" font-size="13" font-weight="700">對側觀察屏</text>
+
+              <!-- Drainage Hose outer & inner (dynamically updated by JS) -->
+              <path id="hose-outer-path" d="M 155 140 Q 350 140 535 140" fill="none" stroke="var(--lab-pipe-outer)" stroke-width="58" stroke-linecap="round" />
+              <path id="hose-ribs-path" d="M 155 140 Q 350 140 535 140" fill="none" stroke="var(--lab-pipe-rib)" stroke-width="62" stroke-dasharray="6 10" opacity="0.55" />
+              <path id="hose-inner-path" d="M 155 140 Q 350 140 535 140" fill="none" stroke="var(--lab-pipe-inner)" stroke-width="38" stroke-linecap="round" />
+
+              <!-- Light Beam inside hose -->
+              <line id="hose-beam-glow" x1="145" y1="140" x2="556" y2="140" stroke="var(--lab-beam-gold)" stroke-width="22" stroke-linecap="round" opacity="0.35" />
+              <line id="hose-beam-core" x1="145" y1="140" x2="556" y2="140" stroke="var(--lab-beam-gold)" stroke-width="6" stroke-linecap="round" class="beam-flow" />
+              <circle id="hose-hit-wall" cx="350" cy="140" r="12" fill="var(--lab-beam-gold)" opacity="0" />
+
+              <!-- Light Source Device (Left) -->
+              <g id="hose-device-flashlight">
+                <rect x="36" y="122" width="84" height="36" rx="12" fill="var(--secondary)" />
+                <polygon points="114,122 146,112 146,168 114,158" fill="var(--primary)" />
+                <rect x="64" y="118" width="18" height="8" rx="4" fill="var(--lab-beam-gold)" />
+              </g>
+              <g id="hose-device-laser" opacity="0">
+                <rect x="44" y="128" width="90" height="24" rx="10" fill="var(--tertiary)" />
+                <rect x="134" y="133" width="14" height="14" rx="3" fill="var(--lab-beam-laser)" />
+                <circle cx="88" cy="140" r="5" fill="var(--lab-beam-laser)" />
+              </g>
+              <text id="hose-device-label" x="92" y="196" text-anchor="middle" fill="var(--lab-text)" font-size="14" font-weight="700">手電筒</text>
+            </svg>
+
+            <div id="m1a-feedback" class="feedback-box positive">
+              <p><strong>觀察結果：</strong>軟管保持直線，手電筒的光線沿直線穿過軟管，照亮對側的螢幕！</p>
+            </div>
+          </div>
+
+          <div class="control-stack">
+            <div class="control-group">
+              <span class="control-label">1. 選擇發光器材（光源）</span>
+              <div class="pill-group">
+                <button type="button" id="btn-hose-flashlight" class="pill-choice is-selected" onclick="setHoseSource('flashlight')">手電筒</button>
+                <button type="button" id="btn-hose-laser" class="pill-choice" onclick="setHoseSource('laser')">雷射筆</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label for="slider-hose-bend" class="control-label">
+                <span>2. 調整排水軟管形狀（彎曲程度）</span>
+                <span id="hose-bend-readout" class="tabular badge-pill sky">直線 0%</span>
+              </label>
+              <div class="pill-group">
+                <button type="button" id="btn-hose-straight" class="pill-choice is-selected" onclick="setHoseBend(0)">拉成直線</button>
+                <button type="button" id="btn-hose-curved" class="pill-choice" onclick="setHoseBend(85)">彎曲軟管</button>
+              </div>
+              <div class="slider-row">
+                <input id="slider-hose-bend" type="range" min="0" max="100" value="0" oninput="setHoseBend(Number(this.value))">
+              </div>
+            </div>
+
+            <div class="control-group">
+              <span class="control-label">3. 光源開關與即時觀察</span>
+              <div class="pill-group">
+                <button type="button" id="btn-hose-power" class="btn btn-primary" style="width: 100%;" onclick="toggleHosePower()">
+                  <i data-lucide="power" aria-hidden="true" width="18" height="18"></i>
+                  <span id="hose-power-text">光源已開啟（點擊關閉）</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Checkpoint Question 1A -->
+            <div class="checkpoint-card">
+              <span class="kicker-label">
+                <i data-lucide="help-circle" aria-hidden="true" width="16" height="16"></i>
+                任務檢核（完成兩種形狀測試後作答）
+              </span>
+              <p style="margin: 0; font-weight: 700;">當排水軟管變成彎曲狀，從一端照射手電筒或雷射筆，另一端看得到光嗎？為什麼？</p>
+              <div class="quiz-options">
+                <button type="button" class="quiz-opt-btn" onclick="answerM1A(this, false)">看得到，光會跟著軟管轉彎</button>
+                <button type="button" class="quiz-opt-btn" onclick="answerM1A(this, true)">看不到，因為光是直線前進</button>
+              </div>
+              <p id="m1a-quiz-msg" style="margin: 0; font-size: var(--label-size); font-weight: 700;"></p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Experiment 1B: 影子形成與方向 -->
+      <article class="sticker-card sky card-wrapper">
+        <div class="hero-top" style="margin-bottom: var(--space-md);">
+          <div>
+            <span class="badge-pill sky">實驗 1B｜光與影的秘密</span>
+            <h2 class="section-heading" style="margin-top: var(--space-xs);">影子大發現：光源位置與影子的關係</h2>
+          </div>
+          <span id="m1b-star-badge" class="badge-pill grape">挑戰未完成</span>
+        </div>
+
+        <div class="lab-split">
+          <div class="lab-stage-box">
+            <div class="lab-stage-header">
+              <span class="kicker-label" style="color: var(--lab-text);">
+                <i data-lucide="sun" aria-hidden="true" width="16" height="16"></i>
+                光影測試舞台
+              </span>
+              <span id="m1b-stage-status" class="lab-status-pill success">光源在左方 → 影子落在右方</span>
+            </div>
+
+            <svg id="svg-shadow" class="svg-stage" viewBox="0 0 640 300" role="img" aria-label="光源角度與影子方向互動模擬圖">
+              <rect x="0" y="0" width="640" height="236" rx="16" fill="var(--lab-bg-deep)" />
+              <rect x="0" y="230" width="640" height="70" rx="12" fill="var(--lab-ground)" />
+
+              <!-- Arc guide for light source -->
+              <path d="M 100 225 A 220 185 0 0 1 540 225" fill="none" stroke="var(--lab-grid)" stroke-width="2" stroke-dasharray="6 6" />
+
+              <!-- Light rays & blocked shadow cone -->
+              <polygon id="shadow-light-cone" points="140,100 300,150 340,150" fill="var(--lab-beam-gold)" opacity="0.16" />
+              <line id="shadow-ray-top" x1="140" y1="100" x2="460" y2="245" stroke="var(--lab-beam-gold)" stroke-width="3" class="beam-flow" />
+              <line id="shadow-ray-mid" x1="140" y1="100" x2="320" y2="232" stroke="var(--lab-beam-gold)" stroke-width="2" opacity="0.65" />
+
+              <!-- Cast shadow on ground -->
+              <ellipse id="cast-shadow-ellipse" cx="385" cy="246" rx="85" ry="11" fill="var(--lab-shadow)" opacity="0.9" />
+              <path id="cast-shadow-shape" d="M 320 245 L 440 245 L 430 238 L 320 238 Z" fill="var(--lab-shadow)" opacity="0.92" />
+
+              <!-- Center Object (Tree / Cone / Scout) -->
+              <g id="shadow-obj-tree">
+                <rect x="311" y="182" width="18" height="52" rx="4" fill="var(--lab-rough)" />
+                <polygon points="320,104 276,188 364,188" fill="var(--lab-leaf)" />
+                <polygon points="320,84 286,148 354,148" fill="var(--lab-leaf)" />
+              </g>
+              <g id="shadow-obj-cone" opacity="0">
+                <polygon points="320,106 286,232 354,232" fill="var(--lab-cone)" />
+                <rect x="278" y="222" width="84" height="12" rx="6" fill="var(--lab-cone)" />
+                <polygon points="306,156 334,156 339,174 301,174" fill="var(--lab-white)" />
+              </g>
+              <g id="shadow-obj-scout" opacity="0">
+                <circle cx="320" cy="116" r="20" fill="var(--lab-beam-gold)" />
+                <rect x="302" y="140" width="36" height="54" rx="12" fill="var(--primary)" />
+                <rect x="304" y="194" width="12" height="38" rx="6" fill="var(--secondary)" />
+                <rect x="324" y="194" width="12" height="38" rx="6" fill="var(--secondary)" />
+              </g>
+              <g id="shadow-obj-glass" opacity="0">
+                <rect x="292" y="112" width="56" height="120" rx="8" fill="var(--lab-glass)" opacity="0.35" stroke="var(--lab-mirror)" stroke-width="3" />
+                <line x1="302" y1="128" x2="332" y2="158" stroke="var(--lab-white)" stroke-width="3" opacity="0.7" />
+              </g>
+
+              <!-- Moving Sun / Light Source -->
+              <g id="shadow-light-orb" transform="translate(140, 100)">
+                <circle cx="0" cy="0" r="24" fill="var(--lab-sun-gold)" opacity="0.3" />
+                <circle cx="0" cy="0" r="15" fill="var(--lab-sun-gold)" />
+              </g>
+
+              <!-- Direction Labels -->
+              <text x="64" y="274" fill="var(--lab-text)" font-size="14" font-weight="700">左方</text>
+              <text x="320" y="274" text-anchor="middle" fill="var(--lab-muted)" font-size="14" font-weight="700">物體位置</text>
+              <text x="576" y="274" text-anchor="end" fill="var(--lab-text)" font-size="14" font-weight="700">右方</text>
+            </svg>
+
+            <div id="m1b-feedback" class="feedback-box positive">
+              <p><strong>觀察重點：</strong>不透明的小樹阻擋了直線前進的光線，在與光源相反的右方形成長長的影子！</p>
+            </div>
+          </div>
+
+          <div class="control-stack">
+            <div class="control-group">
+              <label for="slider-shadow-angle" class="control-label">
+                <span>1. 移動光源方位與角度</span>
+                <span id="shadow-angle-readout" class="tabular badge-pill sky">左側 35°</span>
+              </label>
+              <div class="pill-group">
+                <button type="button" class="pill-choice" onclick="setShadowAngle(28)">清晨（左側）</button>
+                <button type="button" class="pill-choice" onclick="setShadowAngle(90)">正午（正上方）</button>
+                <button type="button" class="pill-choice" onclick="setShadowAngle(152)">黃昏（右側）</button>
+              </div>
+              <div class="slider-row">
+                <button type="button" class="step-btn" aria-label="向左移動光源" onclick="nudgeShadowAngle(-5)">-</button>
+                <input id="slider-shadow-angle" type="range" min="20" max="160" value="35" oninput="setShadowAngle(Number(this.value))">
+                <button type="button" class="step-btn" aria-label="向右移動光源" onclick="nudgeShadowAngle(5)">+</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <span class="control-label">2. 更換物體形狀與透光材質</span>
+              <div class="pill-group">
+                <button type="button" id="btn-obj-tree" class="pill-choice is-selected" onclick="setShadowObject('tree')">小樹</button>
+                <button type="button" id="btn-obj-cone" class="pill-choice" onclick="setShadowObject('cone')">三角錐</button>
+                <button type="button" id="btn-obj-scout" class="pill-choice" onclick="setShadowObject('scout')">探險隊員</button>
+              </div>
+              <div class="pill-group">
+                <button type="button" id="btn-mat-opaque" class="pill-choice is-selected" onclick="setShadowOpaque(true)">不透明物體</button>
+                <button type="button" id="btn-mat-glass" class="pill-choice" onclick="setShadowOpaque(false)">透明玻璃片</button>
+              </div>
+            </div>
+
+            <div class="checkpoint-card">
+              <span class="kicker-label">
+                <i data-lucide="target" aria-hidden="true" width="16" height="16"></i>
+                影子偵探任務（操作上方滑桿完成！）
+              </span>
+              <p style="margin: 0; font-weight: 700;">請用「不透明物體」，調整光源位置讓影子落在<strong>左方</strong>，而且影子長度比物體更長！</p>
+              <p id="m1b-mission-msg" style="margin: 0; font-size: var(--label-size); font-weight: 700; color: var(--secondary);">提示：把光源移到右側低角度（130° 以上）試試看！</p>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- MISSION 2: 光的反射大挑戰 -->
+    <section id="panel-m2" class="mission-panel" aria-label="關卡二：光的反射大挑戰">
+      <article class="sticker-card grape card-wrapper">
+        <div class="hero-top" style="margin-bottom: var(--space-md);">
+          <div>
+            <span class="badge-pill grape">光線瞄準挑戰</span>
+            <h2 class="section-heading" style="margin-top: var(--space-xs);">鏡子反射大挑戰：用鏡子改變光的行進路線</h2>
+          </div>
+          <span id="m2-stars-summary" class="badge-pill">已過關 0 / 3 關</span>
+        </div>
+
+        <div class="stage-selector" style="margin-bottom: var(--space-lg);">
+          <button type="button" id="btn-m2-s1" class="stage-btn is-active" onclick="selectM2Stage(1)">
+            <span>第 1 關：單鏡瞄準</span>
+            <span id="m2-badge-1" class="badge-pill sky">進行中</span>
+          </button>
+          <button type="button" id="btn-m2-s2" class="stage-btn" onclick="selectM2Stage(2)">
+            <span>第 2 關：繞過磚牆</span>
+            <span id="m2-badge-2" class="badge-pill sky">未通關</span>
+          </button>
+          <button type="button" id="btn-m2-s3" class="stage-btn" onclick="selectM2Stage(3)">
+            <span>第 3 關：雙鏡接力</span>
+            <span id="m2-badge-3" class="badge-pill sky">未通關</span>
+          </button>
+          <button type="button" id="btn-m2-s4" class="stage-btn" onclick="selectM2Stage(4)">
+            <span>實驗室：光滑 vs 粗糙</span>
+            <span class="badge-pill grape">對比觀察</span>
+          </button>
+        </div>
+
+        <div class="lab-split">
+          <div class="lab-stage-box tall">
+            <div class="lab-stage-header">
+              <span id="m2-stage-title" class="kicker-label" style="color: var(--lab-text);">
+                <i data-lucide="crosshair" aria-hidden="true" width="16" height="16"></i>
+                第 1 關：調整手電筒與鏡子角度，讓反射光射中能量結晶！
+              </span>
+              <span id="m2-hit-pill" class="lab-status-pill">瞄準中…</span>
+            </div>
+
+            <svg id="svg-reflect" class="svg-stage" viewBox="0 0 640 360" role="img" aria-label="光的反射角度與目標瞄準模擬圖">
+              <rect x="0" y="0" width="640" height="360" rx="16" fill="var(--lab-bg-deep)" />
+              <g stroke="var(--lab-grid)" stroke-width="1" opacity="0.4">
+                <line x1="0" y1="90" x2="640" y2="90" />
+                <line x1="0" y1="180" x2="640" y2="180" />
+                <line x1="0" y1="270" x2="640" y2="270" />
+                <line x1="160" y1="0" x2="160" y2="360" />
+                <line x1="320" y1="0" x2="320" y2="360" />
+                <line x1="480" y1="0" x2="480" y2="360" />
+              </g>
+
+              <!-- Optional Obstacle Wall (Stage 2 & 3) -->
+              <g id="m2-obstacle-group"></g>
+
+              <!-- Target Sensor -->
+              <g id="m2-target-group" transform="translate(540, 90)">
+                <circle id="m2-target-outer" cx="0" cy="0" r="28" fill="var(--lab-surface)" stroke="var(--primary-container)" stroke-width="4" />
+                <circle id="m2-target-inner" cx="0" cy="0" r="14" fill="var(--primary-container)" />
+                <text x="0" y="46" text-anchor="middle" fill="var(--lab-text)" font-size="13" font-weight="700">目標能量晶體</text>
+              </g>
+
+              <!-- Normal Line & Angle Hint -->
+              <g id="m2-normals-layer"></g>
+
+              <!-- Rays Layer (Incident + Reflected + Arrows) -->
+              <g id="m2-rays-layer"></g>
+
+              <!-- Mirrors Layer -->
+              <g id="m2-mirrors-layer"></g>
+
+              <!-- Flashlight Emitter -->
+              <g id="m2-torch-group" transform="translate(75, 270) rotate(-30)">
+                <rect x="-32" y="-15" width="54" height="30" rx="10" fill="var(--secondary)" />
+                <polygon points="20,-15 40,-22 40,22 20,15" fill="var(--primary)" />
+                <rect x="-14" y="-19" width="14" height="6" rx="3" fill="var(--lab-beam-gold)" />
+              </g>
+            </svg>
+
+            <div id="m2-feedback" class="feedback-box">
+              <p><strong>光線觀察：</strong>箭號表示光的前進方向。轉動手電筒或鏡子，看看反射出來的光線往哪裡去！</p>
+            </div>
+          </div>
+
+          <div class="control-stack">
+            <div class="control-group">
+              <label for="slider-torch-angle" class="control-label">
+                <span>手電筒照射角度</span>
+                <span id="torch-angle-readout" class="tabular badge-pill sky">-30°</span>
+              </label>
+              <div class="slider-row">
+                <button type="button" class="step-btn" aria-label="減少手電筒角度" onclick="nudgeM2Angle('torch', -3)">-</button>
+                <input id="slider-torch-angle" type="range" min="-75" max="15" value="-30" oninput="setM2TorchAngle(Number(this.value))">
+                <button type="button" class="step-btn" aria-label="增加手電筒角度" onclick="nudgeM2Angle('torch', 3)">+</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label for="slider-m1-angle" class="control-label">
+                <span>鏡子 A 傾斜角度</span>
+                <span id="m1-angle-readout" class="tabular badge-pill grape">10°</span>
+              </label>
+              <div class="slider-row">
+                <button type="button" class="step-btn" aria-label="減少鏡子A角度" onclick="nudgeM2Angle('m1', -3)">-</button>
+                <input id="slider-m1-angle" type="range" min="-60" max="60" value="10" oninput="setM2Mirror1Angle(Number(this.value))">
+                <button type="button" class="step-btn" aria-label="增加鏡子A角度" onclick="nudgeM2Angle('m1', 3)">+</button>
+              </div>
+            </div>
+
+            <div id="m2-mirror2-control" class="control-group" hidden>
+              <label for="slider-m2-angle" class="control-label">
+                <span>鏡子 B 傾斜角度</span>
+                <span id="m2-angle-readout" class="tabular badge-pill grape">-20°</span>
+              </label>
+              <div class="slider-row">
+                <button type="button" class="step-btn" aria-label="減少鏡子B角度" onclick="nudgeM2Angle('m2', -3)">-</button>
+                <input id="slider-m2-angle" type="range" min="-60" max="60" value="-20" oninput="setM2Mirror2Angle(Number(this.value))">
+                <button type="button" class="step-btn" aria-label="增加鏡子B角度" onclick="nudgeM2Angle('m2', 3)">+</button>
+              </div>
+            </div>
+
+            <div id="m2-surface-control" class="control-group" hidden>
+              <span class="control-label">表面材質測試（課本 P112 實驗）</span>
+              <div class="pill-group">
+                <button type="button" id="btn-surf-mirror" class="pill-choice is-selected" onclick="setM2Surface('smooth')">光滑鏡面（反光明顯）</button>
+                <button type="button" id="btn-surf-rough" class="pill-choice" onclick="setM2Surface('rough')">粗糙紙板 / 橡皮擦</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <span class="control-label">輔助工具與教學提示</span>
+              <div class="pill-group">
+                <button type="button" id="btn-toggle-normals" class="pill-choice" onclick="toggleM2Normals()">顯示反射線提示</button>
+                <button type="button" class="pill-choice" onclick="resetM2StageAngles()">重設本關角度</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- MISSION 3: 聲光應用互動卡牌 -->
+    <section id="panel-m3" class="mission-panel" aria-label="關卡三：聲光應用互動卡牌">
+      <article class="sticker-card card-wrapper">
+        <div class="hero-top" style="margin-bottom: var(--space-md);">
+          <div>
+            <span class="badge-pill">生活中的科學</span>
+            <h2 class="section-heading" style="margin-top: var(--space-xs);">聲光應用互動卡牌：找出「光的反射」小幫手</h2>
+          </div>
+          <div class="pill-group" style="margin-top: 0;">
+            <button type="button" id="btn-m3-explore" class="btn btn-surface is-active" onclick="setM3Mode('explore')">探索圖鑑卡牌</button>
+            <button type="button" id="btn-m3-quiz" class="btn btn-surface" onclick="setM3Mode('quiz')">分類大挑戰（拿星星）</button>
+          </div>
+        </div>
+
+        <!-- Mode A: Explore Cards -->
+        <div id="m3-explore-view">
+          <div class="pill-group" style="margin-bottom: var(--space-lg);">
+            <button type="button" class="pill-choice is-selected" data-filter="all" onclick="filterM3Cards('all', this)">全部物品（10 張）</button>
+            <button type="button" class="pill-choice" data-filter="reflection" onclick="filterM3Cards('reflection', this)">光的反射應用</button>
+            <button type="button" class="pill-choice" data-filter="source_straight" onclick="filterM3Cards('source_straight', this)">光源與直進</button>
+            <button type="button" class="pill-choice" data-filter="sound_light" onclick="filterM3Cards('sound_light', this)">聲音與光結合</button>
+          </div>
+          <div id="m3-cards-grid" class="card-grid"></div>
+        </div>
+
+        <!-- Mode B: Interactive Quiz Deck -->
+        <div id="m3-quiz-view" hidden>
+          <div class="quiz-arena">
+            <div class="sticker-card sky" style="margin: 0;">
+              <div class="hero-top" style="margin-bottom: var(--space-sm);">
+                <span id="m3-quiz-progress" class="badge-pill sky tabular">第 1 / 8 題</span>
+                <span id="m3-quiz-score" class="badge-pill positive tabular">答對 0 題</span>
+              </div>
+              <div id="m3-quiz-illust" class="card-illust-wrap" style="min-height: 180px;"></div>
+              <h3 id="m3-quiz-title" class="section-heading" style="margin-top: var(--space-md);">卡牌名稱</h3>
+              <p id="m3-quiz-prompt" style="margin: var(--space-xs) 0 0; color: var(--on-surface-variant);">想一想，這個物品主要應用了哪一種科學原理呢？</p>
+            </div>
+
+            <div class="control-stack">
+              <div class="quiz-deck-choices">
+                <button type="button" class="quiz-deck-btn" onclick="submitM3Quiz('reflection', this)">
+                  <span>是！利用「光的反射」現象</span>
+                  <i data-lucide="sparkles" aria-hidden="true" width="20" height="20"></i>
+                </button>
+                <button type="button" class="quiz-deck-btn" onclick="submitM3Quiz('source_straight', this)">
+                  <span>不是，這是「本身發光的光源」或「光的直進」</span>
+                  <i data-lucide="sun" aria-hidden="true" width="20" height="20"></i>
+                </button>
+                <button type="button" class="quiz-deck-btn" onclick="submitM3Quiz('sound_light', this)">
+                  <span>不是，這是「聲音與光的結合」應用</span>
+                  <i data-lucide="bell" aria-hidden="true" width="20" height="20"></i>
+                </button>
+              </div>
+
+              <div id="m3-quiz-feedback" class="feedback-box">
+                <p><strong>作答提示：</strong>點擊左方選項進行分類，馬上就會看到動畫原理小解析！</p>
+              </div>
+
+              <div class="pill-group">
+                <button type="button" id="btn-m3-next" class="btn btn-primary" onclick="nextM3QuizCard()" disabled>
+                  <span>下一題挑戰</span>
+                  <i data-lucide="arrow-right" aria-hidden="true" width="18" height="18"></i>
+                </button>
+                <button type="button" class="btn btn-surface" onclick="restartM3Quiz()">重新挑戰卡牌</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <footer style="text-align: center; padding: var(--space-md); color: var(--on-surface-variant); font-size: var(--label-size);">
+      內容參考翰林版國小四年級自然科學《第四單元：聲光世界真有趣》4-2 光的直進與反射課程實驗與單元概念編製
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // 1. Audio Synthesizer (Web Audio API - zero external audio files)
+    // =========================================================================
+    let audioCtx = null;
+
+    function getAudioCtx() {
+      if (!appState.soundEnabled) return null;
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(function () {});
+      }
+      return audioCtx;
+    }
+
+    function playTone(freq, duration, type, volume, delay) {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const startTime = ctx.currentTime + (delay || 0);
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type || 'sine';
+      osc.frequency.setValueAtTime(freq, startTime);
+      gain.gain.setValueAtTime(volume || 0.12, startTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(startTime);
+      osc.stop(startTime + duration + 0.02);
+    }
+
+    function playSoundPop() {
+      playTone(520, 0.08, 'sine', 0.1, 0);
+      playTone(680, 0.09, 'sine', 0.08, 0.04);
+    }
+
+    function playSoundLaser() {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(920, ctx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(340, ctx.currentTime + 0.14);
+      gain.gain.setValueAtTime(0.1, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.14);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.15);
+    }
+
+    function playSoundSuccess() {
+      playTone(523.25, 0.12, 'triangle', 0.12, 0);
+      playTone(659.25, 0.12, 'triangle', 0.12, 0.09);
+      playTone(783.99, 0.18, 'triangle', 0.14, 0.18);
+      playTone(1046.5, 0.28, 'sine', 0.12, 0.28);
+    }
+
+    function playSoundWrong() {
+      playTone(260, 0.14, 'sine', 0.1, 0);
+      playTone(210, 0.18, 'sine', 0.1, 0.12);
+    }
+
+    // =========================================================================
+    // 2. State & Persistence (notebookAppApi)
+    // =========================================================================
+    const DEFAULT_STATE = {
+      activeMission: 1,
+      soundEnabled: true,
+      earnedStars: [],
+      m1: {
+        hoseSource: 'flashlight',
+        hoseBend: 0,
+        hosePower: true,
+        testedStraight: true,
+        testedBent: false,
+        shadowAngle: 35,
+        shadowObj: 'tree',
+        shadowOpaque: true,
+        quiz1ACorrect: false,
+        mission1BComplete: false
+      },
+      m2: {
+        stage: 1,
+        torchAngle: -20,
+        m1Angle: 15,
+        m2Angle: 34,
+        surface: 'smooth',
+        showNormals: false,
+        clearedStages: []
+      },
+      m3: {
+        mode: 'explore',
+        filter: 'all',
+        exploredIds: [],
+        quizIndex: 0,
+        quizCorrectCount: 0,
+        quizAnsweredCurrent: false,
+        quizOrder: [0, 1, 2, 3, 4, 5, 6, 7]
+      }
+    };
+
+    let appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+    let m2HitTimer = null;
+
+    function cloneDefaultState() {
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
+    async function saveState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        // Ignore persistence errors silently in standalone previews
+      }
+    }
+
+    function unlockStar(starId) {
+      if (appState.earnedStars.indexOf(starId) === -1) {
+        appState.earnedStars.push(starId);
+        playSoundSuccess();
+        updateProgressUI();
+        saveState();
+      }
+    }
+
+    function updateProgressUI() {
+      const total = appState.earnedStars.length;
+      const fillEl = document.getElementById('overall-progress-fill');
+      const textEl = document.getElementById('overall-star-text');
+      if (fillEl) fillEl.style.width = `${Math.round((total / 9) * 100)}%`;
+      if (textEl) textEl.textContent = `已收集 ${total} / 9 顆星`;
+
+      const m1Count = ['s1_hose', 's1_quiz', 's1_shadow'].filter(function (id) {
+        return appState.earnedStars.indexOf(id) !== -1;
+      }).length;
+      const m2Count = ['s2_1', 's2_2', 's2_3'].filter(function (id) {
+        return appState.earnedStars.indexOf(id) !== -1;
+      }).length;
+      const m3Count = ['s3_explore', 's3_quiz1', 's3_quiz2'].filter(function (id) {
+        return appState.earnedStars.indexOf(id) !== -1;
+      }).length;
+
+      const t1 = document.getElementById('tab-m1-stars');
+      const t2 = document.getElementById('tab-m2-stars');
+      const t3 = document.getElementById('tab-m3-stars');
+      if (t1) t1.textContent = `${m1Count}/3`;
+      if (t2) t2.textContent = `${m2Count}/3`;
+      if (t3) t3.textContent = `${m3Count}/3`;
+
+      const soundLabel = document.getElementById('sound-label');
+      if (soundLabel) soundLabel.textContent = appState.soundEnabled ? `音效：開啟` : `音效：靜音`;
+    }
+
+    function toggleSound() {
+      appState.soundEnabled = !appState.soundEnabled;
+      updateProgressUI();
+      if (appState.soundEnabled) playSoundPop();
+      saveState();
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.classList.add('btn-danger-armed');
+        const span = btn.querySelector('span');
+        if (span) span.textContent = `再按一次確認重設`;
+        setTimeout(function () {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.classList.remove('btn-danger-armed');
+            const s = btn.querySelector('span');
+            if (s) s.textContent = `重設進度`;
+          }
+        }, 3500);
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.classList.remove('btn-danger-armed');
+      const span = btn.querySelector('span');
+      if (span) span.textContent = `重設進度`;
+      appState = cloneDefaultState();
+      playSoundPop();
+      applyFullStateToUI();
+      saveState();
+    }
+
+    function switchMission(num) {
+      appState.activeMission = num;
+      playSoundPop();
+      [1, 2, 3].forEach(function (i) {
+        const tab = document.getElementById(`tab-m${i}`);
+        const panel = document.getElementById(`panel-m${i}`);
+        if (tab) tab.classList.toggle('is-active', i === num);
+        if (panel) panel.classList.toggle('is-active', i === num);
+      });
+      if (num === 2) renderM2Simulation();
+      saveState();
+    }
+
+    // =========================================================================
+    // 3. Mission 1A: Drainage Hose & Light Straight Line
+    // =========================================================================
+    function setHoseSource(src) {
+      appState.m1.hoseSource = src;
+      playSoundLaser();
+      renderHoseSim();
+      saveState();
+    }
+
+    function setHoseBend(val) {
+      appState.m1.hoseBend = val;
+      if (val === 0) appState.m1.testedStraight = true;
+      if (val >= 50) appState.m1.testedBent = true;
+      if (appState.m1.testedStraight && appState.m1.testedBent && appState.m1.hosePower) {
+        unlockStar('s1_hose');
+      }
+      renderHoseSim();
+      saveState();
+    }
+
+    function toggleHosePower() {
+      appState.m1.hosePower = !appState.m1.hosePower;
+      if (appState.m1.hosePower) {
+        playSoundLaser();
+        if (appState.m1.testedStraight && appState.m1.testedBent) {
+          unlockStar('s1_hose');
+        }
+      } else {
+        playSoundPop();
+      }
+      renderHoseSim();
+      saveState();
+    }
+
+    function renderHoseSim() {
+      const m1 = appState.m1;
+      const isFlashlight = m1.hoseSource === 'flashlight';
+      const bend = m1.hoseBend;
+      const isStraight = bend <= 14;
+      const isPowerOn = m1.hosePower;
+
+      const btnFlash = document.getElementById('btn-hose-flashlight');
+      const btnLaser = document.getElementById('btn-hose-laser');
+      const btnStraight = document.getElementById('btn-hose-straight');
+      const btnCurved = document.getElementById('btn-hose-curved');
+      const sliderBend = document.getElementById('slider-hose-bend');
+      const readoutBend = document.getElementById('hose-bend-readout');
+      const powerText = document.getElementById('hose-power-text');
+
+      if (btnFlash) btnFlash.classList.toggle('is-selected', isFlashlight);
+      if (btnLaser) btnLaser.classList.toggle('is-selected', !isFlashlight);
+      if (btnStraight) btnStraight.classList.toggle('is-selected', bend === 0);
+      if (btnCurved) btnCurved.classList.toggle('is-selected', bend >= 50);
+      if (sliderBend) sliderBend.value = bend;
+      if (readoutBend) readoutBend.textContent = bend === 0 ? `直線 0%` : `彎曲 ${bend}%`;
+      if (powerText) powerText.textContent = isPowerOn ? `光源已開啟（點擊關閉）` : `光源已關閉（點擊開啟）`;
+
+      const devFlash = document.getElementById('hose-device-flashlight');
+      const devLaser = document.getElementById('hose-device-laser');
+      const devLabel = document.getElementById('hose-device-label');
+      if (devFlash) devFlash.setAttribute('opacity', isFlashlight ? '1' : '0');
+      if (devLaser) devLaser.setAttribute('opacity', isFlashlight ? '0' : '1');
+      if (devLabel) devLabel.textContent = isFlashlight ? `手電筒` : `雷射筆`;
+
+      // Update curved hose quadratic control point
+      const sagY = 140 + (bend * 1.15); // bends downward up to +115px
+      const endY = 140 - (bend * 0.25);
+      const pathD = `M 155 140 Q 345 ${sagY.toFixed(1)} 535 ${endY.toFixed(1)}`;
+      const outer = document.getElementById('hose-outer-path');
+      const ribs = document.getElementById('hose-ribs-path');
+      const inner = document.getElementById('hose-inner-path');
+      if (outer) outer.setAttribute('d', pathD);
+      if (ribs) ribs.setAttribute('d', pathD);
+      if (inner) inner.setAttribute('d', pathD);
+
+      const beamGlow = document.getElementById('hose-beam-glow');
+      const beamCore = document.getElementById('hose-beam-core');
+      const hitWall = document.getElementById('hose-hit-wall');
+      const screenGlow = document.getElementById('hose-screen-glow');
+      const statusPill = document.getElementById('m1a-stage-status');
+      const feedbackBox = document.getElementById('m1a-feedback');
+      const starBadge = document.getElementById('m1a-star-badge');
+
+      const beamColor = isFlashlight ? 'var(--lab-beam-gold)' : 'var(--lab-beam-laser)';
+      const glowWidth = isFlashlight ? '22' : '10';
+      const coreWidth = isFlashlight ? '7' : '3';
+
+      if (!isPowerOn) {
+        if (beamGlow) beamGlow.setAttribute('opacity', '0');
+        if (beamCore) beamCore.setAttribute('opacity', '0');
+        if (hitWall) hitWall.setAttribute('opacity', '0');
+        if (screenGlow) screenGlow.setAttribute('opacity', '0');
+        if (statusPill) {
+          statusPill.className = 'lab-status-pill';
+          statusPill.textContent = `光源已關閉`;
+        }
+        if (feedbackBox) {
+          feedbackBox.className = 'feedback-box';
+          feedbackBox.innerHTML = `<p><strong>暗室狀態：</strong>現在沒有打開光源，無法發出光線，請點擊開啟按鈕！</p>`;
+        }
+      } else if (isStraight) {
+        if (beamGlow) {
+          beamGlow.setAttribute('x2', '556');
+          beamGlow.setAttribute('y2', '140');
+          beamGlow.setAttribute('stroke', beamColor);
+          beamGlow.setAttribute('stroke-width', glowWidth);
+          beamGlow.setAttribute('opacity', '0.38');
+        }
+        if (beamCore) {
+          beamCore.setAttribute('x2', '556');
+          beamCore.setAttribute('y2', '140');
+          beamCore.setAttribute('stroke', beamColor);
+          beamCore.setAttribute('stroke-width', coreWidth);
+          beamCore.setAttribute('opacity', '1');
+        }
+        if (hitWall) hitWall.setAttribute('opacity', '0');
+        if (screenGlow) {
+          screenGlow.setAttribute('fill', beamColor);
+          screenGlow.setAttribute('opacity', isFlashlight ? '0.85' : '0.98');
+          screenGlow.setAttribute('r', isFlashlight ? '28' : '12');
+        }
+        if (statusPill) {
+          statusPill.className = 'lab-status-pill success';
+          statusPill.textContent = `光線直線穿過軟管！`;
+        }
+        if (feedbackBox) {
+          feedbackBox.className = 'feedback-box positive';
+          feedbackBox.innerHTML = `<p><strong>實驗結果：</strong>排水軟管拉直時，${isFlashlight ? '手電筒' : '雷射筆'}的光沿著直線順利穿過，對側觀察屏出現亮光！</p>`;
+        }
+      } else {
+        // Blocked by inner hose wall around x = 235..320 depending on bend
+        const stopX = Math.max(210, 360 - bend * 1.45);
+        if (beamGlow) {
+          beamGlow.setAttribute('x2', stopX.toFixed(0));
+          beamGlow.setAttribute('y2', '140');
+          beamGlow.setAttribute('stroke', beamColor);
+          beamGlow.setAttribute('stroke-width', glowWidth);
+          beamGlow.setAttribute('opacity', '0.38');
+        }
+        if (beamCore) {
+          beamCore.setAttribute('x2', stopX.toFixed(0));
+          beamCore.setAttribute('y2', '140');
+          beamCore.setAttribute('stroke', beamColor);
+          beamCore.setAttribute('stroke-width', coreWidth);
+          beamCore.setAttribute('opacity', '1');
+        }
+        if (hitWall) {
+          hitWall.setAttribute('cx', stopX.toFixed(0));
+          hitWall.setAttribute('cy', '140');
+          hitWall.setAttribute('fill', beamColor);
+          hitWall.setAttribute('opacity', '0.9');
+        }
+        if (screenGlow) screenGlow.setAttribute('opacity', '0');
+        if (statusPill) {
+          statusPill.className = 'lab-status-pill blocked';
+          statusPill.textContent = `光線被彎曲管壁擋住了！`;
+        }
+        if (feedbackBox) {
+          feedbackBox.className = 'feedback-box warning';
+          feedbackBox.innerHTML = `<p><strong>實驗結果：</strong>光不會自己轉彎！當軟管彎曲時，直線前進的光撞到管壁就停住，另一端完全看不到光。</p>`;
+        }
+      }
+
+      if (starBadge) {
+        const done1A = appState.earnedStars.indexOf('s1_hose') !== -1 && appState.earnedStars.indexOf('s1_quiz') !== -1;
+        starBadge.textContent = done1A ? `獲得 2 顆星` : `操作並作答拿星星`;
+        starBadge.className = done1A ? `badge-pill positive` : `badge-pill grape`;
+      }
+    }
+
+    function answerM1A(btn, isCorrect) {
+      const msg = document.getElementById('m1a-quiz-msg');
+      const allBtns = btn.parentElement ? btn.parentElement.querySelectorAll('.quiz-opt-btn') : [];
+      allBtns.forEach(function (b) {
+        b.classList.remove('is-correct', 'is-wrong');
+      });
+      if (isCorrect) {
+        btn.classList.add('is-correct');
+        appState.m1.quiz1ACorrect = true;
+        if (msg) {
+          msg.style.color = 'var(--positive)';
+          msg.textContent = `答對了！因為光是直線前進的，無法通過彎曲的排水軟管！`;
+        }
+        unlockStar('s1_quiz');
+        renderHoseSim();
+        saveState();
+      } else {
+        btn.classList.add('is-wrong');
+        playSoundWrong();
+        if (msg) {
+          msg.style.color = 'var(--error)';
+          msg.textContent = `再試試看喔！把上方軟管拉成「彎曲軟管」，觀察光線有沒有從另一端出來？`;
+        }
+      }
+    }
+
+    // =========================================================================
+    // 4. Mission 1B: Shadow Formation & Direction
+    // =========================================================================
+    function setShadowAngle(deg) {
+      appState.m1.shadowAngle = Math.max(20, Math.min(160, deg));
+      renderShadowSim();
+      saveState();
+    }
+
+    function nudgeShadowAngle(delta) {
+      playSoundPop();
+      setShadowAngle(appState.m1.shadowAngle + delta);
+    }
+
+    function setShadowObject(obj) {
+      appState.m1.shadowObj = obj;
+      playSoundPop();
+      renderShadowSim();
+      saveState();
+    }
+
+    function setShadowOpaque(isOpaque) {
+      appState.m1.shadowOpaque = isOpaque;
+      playSoundPop();
+      renderShadowSim();
+      saveState();
+    }
+
+    function renderShadowSim() {
+      const m1 = appState.m1;
+      const deg = m1.shadowAngle;
+      const rad = (deg * Math.PI) / 180;
+
+      // Light source moves on arc centered at (320, 232), radius 190
+      const sunX = 320 - Math.cos(rad) * 205;
+      const sunY = 230 - Math.sin(rad) * 180;
+
+      const orb = document.getElementById('shadow-light-orb');
+      if (orb) orb.setAttribute('transform', `translate(${sunX.toFixed(1)}, ${sunY.toFixed(1)})`);
+
+      const slider = document.getElementById('slider-shadow-angle');
+      const readout = document.getElementById('shadow-angle-readout');
+      if (slider) slider.value = deg;
+      if (readout) {
+        if (deg < 75) readout.textContent = `左側 ${deg}°`;
+        else if (deg > 105) readout.textContent = `右側 ${deg}°`;
+        else readout.textContent = `頭頂 ${deg}°`;
+      }
+
+      // Toggle object visibility
+      const objs = ['tree', 'cone', 'scout'];
+      objs.forEach(function (name) {
+        const el = document.getElementById(`shadow-obj-${name}`);
+        const btn = document.getElementById(`btn-obj-${name}`);
+        if (el) el.setAttribute('opacity', m1.shadowOpaque && m1.shadowObj === name ? '1' : '0');
+        if (btn) btn.classList.toggle('is-selected', m1.shadowObj === name);
+      });
+      const glassEl = document.getElementById('shadow-obj-glass');
+      const btnOp = document.getElementById('btn-mat-opaque');
+      const btnGl = document.getElementById('btn-mat-glass');
+      if (glassEl) glassEl.setAttribute('opacity', m1.shadowOpaque ? '0' : '1');
+      if (btnOp) btnOp.classList.toggle('is-selected', m1.shadowOpaque);
+      if (btnGl) btnGl.classList.toggle('is-selected', !m1.shadowOpaque);
+
+      // Compute cast shadow projection from top of object (320, 95) onto ground y=242
+      const objTopY = 95;
+      const groundY = 242;
+      const t = (groundY - sunY) / Math.max(18, objTopY - sunY);
+      let shadowTipX = sunX + (320 - sunX) * t;
+      shadowTipX = Math.max(40, Math.min(600, shadowTipX));
+
+      const rayTop = document.getElementById('shadow-ray-top');
+      const rayMid = document.getElementById('shadow-ray-mid');
+      const conePoly = document.getElementById('shadow-light-cone');
+      const shadowEllipse = document.getElementById('cast-shadow-ellipse');
+      const shadowShape = document.getElementById('cast-shadow-shape');
+      const statusPill = document.getElementById('m1b-stage-status');
+      const feedbackBox = document.getElementById('m1b-feedback');
+      const missionMsg = document.getElementById('m1b-mission-msg');
+      const starBadge = document.getElementById('m1b-star-badge');
+
+      if (rayTop) {
+        rayTop.setAttribute('x1', sunX.toFixed(1));
+        rayTop.setAttribute('y1', sunY.toFixed(1));
+        rayTop.setAttribute('x2', shadowTipX.toFixed(1));
+        rayTop.setAttribute('y2', groundY);
+      }
+      if (rayMid) {
+        rayMid.setAttribute('x1', sunX.toFixed(1));
+        rayMid.setAttribute('y1', sunY.toFixed(1));
+        rayMid.setAttribute('x2', '320');
+        rayMid.setAttribute('y2', '232');
+      }
+      if (conePoly) {
+        conePoly.setAttribute('points', `${sunX.toFixed(1)},${sunY.toFixed(1)} 292,232 348,232`);
+      }
+
+      const shadowWidth = Math.abs(shadowTipX - 320);
+      const centerX = (320 + shadowTipX) / 2;
+
+      if (!m1.shadowOpaque) {
+        if (shadowEllipse) shadowEllipse.setAttribute('opacity', '0.12');
+        if (shadowShape) shadowShape.setAttribute('opacity', '0');
+        if (statusPill) {
+          statusPill.className = 'lab-status-pill blocked';
+          statusPill.textContent = `光線穿透透明玻璃，沒有明顯影子`;
+        }
+        if (feedbackBox) {
+          feedbackBox.className = 'feedback-box warning';
+          feedbackBox.innerHTML = `<p><strong>材質對比：</strong>光照射到「不透明」物體才會被阻擋形成明顯影子；透明玻璃片讓大部分光線通過，影子很不明顯。</p>`;
+        }
+      } else {
+        if (shadowEllipse) {
+          shadowEllipse.setAttribute('cx', centerX.toFixed(1));
+          shadowEllipse.setAttribute('rx', Math.max(24, shadowWidth / 2).toFixed(1));
+          shadowEllipse.setAttribute('opacity', '0.9');
+        }
+        if (shadowShape) {
+          const dir = shadowTipX >= 320 ? 1 : -1;
+          const baseW = 22;
+          const midX = 320 + dir * shadowWidth * 0.55;
+          let dPath = `M ${320 - baseW} 245 L ${shadowTipX.toFixed(1)} 242 L ${320 + baseW} 237 Z`;
+          if (m1.shadowObj === 'tree') {
+            dPath = `M 312 246 L ${midX.toFixed(1)} 249 L ${midX.toFixed(1)} 256 L ${shadowTipX.toFixed(1)} 242 L ${midX.toFixed(1)} 228 L ${midX.toFixed(1)} 235 L 312 238 Z`;
+          } else if (m1.shadowObj === 'scout') {
+            dPath = `M 308 247 L ${midX.toFixed(1)} 250 L ${shadowTipX.toFixed(1)} 242 L ${midX.toFixed(1)} 234 L 308 237 Z`;
+          }
+          shadowShape.setAttribute('d', dPath);
+          shadowShape.setAttribute('opacity', '0.92');
+        }
+
+        const dirText = deg < 82 ? `光源在左方 → 影子落在右方` : (deg > 98 ? `光源在右方 → 影子落在左方` : `光源在正上方 → 影子在正下方（最短）`);
+        if (statusPill) {
+          statusPill.className = 'lab-status-pill success';
+          statusPill.textContent = dirText;
+        }
+        if (feedbackBox) {
+          feedbackBox.className = 'feedback-box positive';
+          feedbackBox.innerHTML = `<p><strong>影子規律：</strong>影子和光源方向<strong>相反</strong>，形狀與物體相似；光源越低斜，影子越長！</p>`;
+        }
+      }
+
+      // Check Detective Challenge: opaque, shadow on left (deg >= 125) & shadow longer than object
+      if (m1.shadowOpaque && deg >= 125 && shadowWidth >= 120) {
+        appState.m1.mission1BComplete = true;
+        unlockStar('s1_shadow');
+        if (missionMsg) {
+          missionMsg.style.color = 'var(--positive)';
+          missionMsg.textContent = `任務達成！光源在右方低角度時，不透明物體會在左方拉出長長的影子！`;
+        }
+      }
+      if (starBadge) {
+        const done1B = appState.earnedStars.indexOf('s1_shadow') !== -1;
+        starBadge.textContent = done1B ? `獲得 1 顆星` : `挑戰未完成`;
+        starBadge.className = done1B ? `badge-pill positive` : `badge-pill grape`;
+      }
+    }
+
+    // =========================================================================
+    // 5. Mission 2: Light Reflection Ray-Tracing Challenge
+    // =========================================================================
+    const M2_STAGES = {
+      1: {
+        title: `第 1 關：調整手電筒與鏡子角度，讓反射光射中能量結晶！`,
+        torchPos: { x: 80, y: 290 },
+        defaultTorch: -20,
+        defaultM1: 15,
+        defaultM2: 0,
+        target: { x: 540, y: 280, r: 28 },
+        walls: [],
+        mirrors: [
+          { id: 'm1', cx: 320, cy: 120, len: 128 }
+        ]
+      },
+      2: {
+        title: `第 2 關：中間有磚牆擋住直線光，利用鏡子反彈繞過障礙物！`,
+        torchPos: { x: 80, y: 285 },
+        defaultTorch: -24,
+        defaultM1: 18,
+        defaultM2: 0,
+        target: { x: 550, y: 275, r: 28 },
+        walls: [
+          { x1: 320, y1: 195, x2: 320, y2: 355 }
+        ],
+        mirrors: [
+          { id: 'm1', cx: 320, cy: 90, len: 128 }
+        ]
+      },
+      3: {
+        title: `第 3 關：雙鏡接力！讓光線依序經過鏡子 A 與鏡子 B 命中目標！`,
+        torchPos: { x: 80, y: 300 },
+        defaultTorch: -60,
+        defaultM1: -20,
+        defaultM2: 20,
+        target: { x: 565, y: 290, r: 28 },
+        walls: [
+          { x1: 320, y1: 180, x2: 320, y2: 355 }
+        ],
+        mirrors: [
+          { id: 'm1', cx: 170, cy: 95, len: 128 },
+          { id: 'm2', cx: 485, cy: 95, len: 128 }
+        ]
+      },
+      4: {
+        title: `對比實驗室：切換「光滑鏡面」與「粗糙紙板」，觀察反光差別！`,
+        torchPos: { x: 80, y: 290 },
+        defaultTorch: -35,
+        defaultM1: 0,
+        defaultM2: 0,
+        target: { x: 540, y: 280, r: 28 },
+        walls: [],
+        mirrors: [
+          { id: 'm1', cx: 320, cy: 120, len: 128 }
+        ]
+      }
+    };
+
+    function selectM2Stage(stageNum) {
+      appState.m2.stage = stageNum;
+      const cfg = M2_STAGES[stageNum];
+      appState.m2.torchAngle = cfg.defaultTorch;
+      appState.m2.m1Angle = cfg.defaultM1;
+      appState.m2.m2Angle = cfg.defaultM2;
+      if (stageNum !== 4) appState.m2.surface = 'smooth';
+      playSoundPop();
+      renderM2Simulation();
+      saveState();
+    }
+
+    function resetM2StageAngles() {
+      selectM2Stage(appState.m2.stage);
+    }
+
+    function setM2TorchAngle(val) {
+      appState.m2.torchAngle = val;
+      renderM2Simulation();
+      saveState();
+    }
+
+    function setM2Mirror1Angle(val) {
+      appState.m2.m1Angle = val;
+      renderM2Simulation();
+      saveState();
+    }
+
+    function setM2Mirror2Angle(val) {
+      appState.m2.m2Angle = val;
+      renderM2Simulation();
+      saveState();
+    }
+
+    function nudgeM2Angle(which, delta) {
+      playSoundPop();
+      if (which === 'torch') {
+        appState.m2.torchAngle = Math.max(-75, Math.min(15, appState.m2.torchAngle + delta));
+      } else if (which === 'm1') {
+        appState.m2.m1Angle = Math.max(-60, Math.min(60, appState.m2.m1Angle + delta));
+      } else if (which === 'm2') {
+        appState.m2.m2Angle = Math.max(-60, Math.min(60, appState.m2.m2Angle + delta));
+      }
+      renderM2Simulation();
+      saveState();
+    }
+
+    function setM2Surface(surf) {
+      appState.m2.surface = surf;
+      playSoundPop();
+      renderM2Simulation();
+      saveState();
+    }
+
+    function toggleM2Normals() {
+      appState.m2.showNormals = !appState.m2.showNormals;
+      playSoundPop();
+      renderM2Simulation();
+      saveState();
+    }
+
+    // 2D Ray-Segment Intersection
+    function intersectRaySegment(rx, ry, dx, dy, x1, y1, x2, y2) {
+      const sx = x2 - x1;
+      const sy = y2 - y1;
+      const denom = dx * sy - dy * sx;
+      if (Math.abs(denom) < 1e-6) return null;
+      const qpx = x1 - rx;
+      const qpy = y1 - ry;
+      const t = (qpx * sy - qpy * sx) / denom;
+      const u = (qpx * dy - qpy * dx) / denom;
+      if (t > 1e-3 && u >= 0 && u <= 1) {
+        return { t: t, u: u, x: rx + t * dx, y: ry + t * dy };
+      }
+      return null;
+    }
+
+    // 2D Ray-Circle Intersection
+    function intersectRayCircle(rx, ry, dx, dy, cx, cy, r) {
+      const fx = rx - cx;
+      const fy = ry - cy;
+      const b = 2 * (fx * dx + fy * dy);
+      const c = fx * fx + fy * fy - r * r;
+      const disc = b * b - 4 * c;
+      if (disc < 0) return null;
+      const sqrtDisc = Math.sqrt(disc);
+      const t1 = (-b - sqrtDisc) / 2;
+      const t2 = (-b + sqrtDisc) / 2;
+      const t = t1 > 1e-3 ? t1 : (t2 > 1e-3 ? t2 : -1);
+      if (t <= 1e-3) return null;
+      return { t: t, x: rx + t * dx, y: ry + t * dy };
+    }
+
+    function createArrowPolygon(x1, y1, x2, y2, color) {
+      const mx = (x1 + x2) / 2;
+      const my = (y1 + y2) / 2;
+      const angle = (Math.atan2(y2 - y1, x2 - x1) * 180) / Math.PI;
+      return `<polygon points="8,0 -6,-6 -3,0 -6,6" fill="${color}" transform="translate(${mx.toFixed(1)}, ${my.toFixed(1)}) rotate(${angle.toFixed(1)})" />`;
+    }
+
+    function renderM2Simulation() {
+      const m2 = appState.m2;
+      const cfg = M2_STAGES[m2.stage] || M2_STAGES[1];
+
+      // Update stage buttons & badges
+      [1, 2, 3, 4].forEach(function (i) {
+        const btn = document.getElementById(`btn-m2-s${i}`);
+        if (btn) btn.classList.toggle('is-active', m2.stage === i);
+        if (i <= 3) {
+          const b = document.getElementById(`m2-badge-${i}`);
+          if (b) {
+            const cleared = m2.clearedStages.indexOf(i) !== -1;
+            b.textContent = cleared ? `已過關` : (m2.stage === i ? `挑戰中` : `未通關`);
+            b.className = cleared ? `badge-pill positive` : `badge-pill sky`;
+          }
+        }
+      });
+
+      const summary = document.getElementById('m2-stars-summary');
+      if (summary) summary.textContent = `已過關 ${m2.clearedStages.length} / 3 關`;
+
+      const titleEl = document.getElementById('m2-stage-title');
+      if (titleEl) titleEl.textContent = cfg.title;
+
+      // Sync sliders & conditional controls
+      const sTorch = document.getElementById('slider-torch-angle');
+      const rTorch = document.getElementById('torch-angle-readout');
+      const sM1 = document.getElementById('slider-m1-angle');
+      const rM1 = document.getElementById('m1-angle-readout');
+      const sM2 = document.getElementById('slider-m2-angle');
+      const rM2 = document.getElementById('m2-angle-readout');
+      const m2Ctrl = document.getElementById('m2-mirror2-control');
+      const surfCtrl = document.getElementById('m2-surface-control');
+      const btnNormals = document.getElementById('btn-toggle-normals');
+      const btnSmooth = document.getElementById('btn-surf-mirror');
+      const btnRough = document.getElementById('btn-surf-rough');
+
+      if (sTorch) sTorch.value = m2.torchAngle;
+      if (rTorch) rTorch.textContent = `${m2.torchAngle}°`;
+      if (sM1) sM1.value = m2.m1Angle;
+      if (rM1) rM1.textContent = `${m2.m1Angle}°`;
+      if (sM2) sM2.value = m2.m2Angle;
+      if (rM2) rM2.textContent = `${m2.m2Angle}°`;
+      if (m2Ctrl) m2Ctrl.hidden = cfg.mirrors.length < 2;
+      if (surfCtrl) surfCtrl.hidden = m2.stage !== 4;
+      if (btnNormals) btnNormals.classList.toggle('is-selected', m2.showNormals);
+      if (btnSmooth) btnSmooth.classList.toggle('is-selected', m2.surface === 'smooth');
+      if (btnRough) btnRough.classList.toggle('is-selected', m2.surface === 'rough');
+
+      // Render Target
+      const targetGroup = document.getElementById('m2-target-group');
+      if (targetGroup) {
+        targetGroup.setAttribute('transform', `translate(${cfg.target.x}, ${cfg.target.y})`);
+      }
+
+      // Render Walls
+      const obstacleGroup = document.getElementById('m2-obstacle-group');
+      if (obstacleGroup) {
+        let wallSvg = ``;
+        cfg.walls.forEach(function (w) {
+          wallSvg += `<line x1="${w.x1}" y1="${w.y1}" x2="${w.x2}" y2="${w.y2}" stroke="var(--lab-wall)" stroke-width="20" stroke-linecap="round" />`;
+          wallSvg += `<line x1="${w.x1}" y1="${w.y1}" x2="${w.x2}" y2="${w.y2}" stroke="var(--lab-wall-brick)" stroke-width="20" stroke-dasharray="12 10" />`;
+        });
+        obstacleGroup.innerHTML = wallSvg;
+      }
+
+      // Build Mirror geometry segments
+      const mirrorSegs = cfg.mirrors.map(function (m, idx) {
+        const angleDeg = idx === 0 ? m2.m1Angle : m2.m2Angle;
+        const rad = (angleDeg * Math.PI) / 180;
+        const half = m.len / 2;
+        const dx = Math.cos(rad) * half;
+        const dy = Math.sin(rad) * half;
+        // Normal pointing outward toward bottom/left depending on mirror placement
+        const nx = Math.sin(rad);
+        const ny = -Math.cos(rad);
+        return {
+          id: m.id,
+          cx: m.cx,
+          cy: m.cy,
+          x1: m.cx - dx,
+          y1: m.cy - dy,
+          x2: m.cx + dx,
+          y2: m.cy + dy,
+          nx: nx,
+          ny: ny,
+          angleDeg: angleDeg
+        };
+      });
+
+      // Render Mirrors
+      const mirrorsLayer = document.getElementById('m2-mirrors-layer');
+      const isRough = m2.stage === 4 && m2.surface === 'rough';
+      if (mirrorsLayer) {
+        let mSvg = ``;
+        mirrorSegs.forEach(function (ms, idx) {
+          const surfaceColor = isRough ? 'var(--lab-rough)' : 'var(--lab-mirror)';
+          const labelName = isRough ? `粗糙紙板` : (idx === 0 ? `鏡子 A` : `鏡子 B`);
+          mSvg += `
+            <g>
+              <line x1="${ms.x1.toFixed(1)}" y1="${ms.y1.toFixed(1)}" x2="${ms.x2.toFixed(1)}" y2="${ms.y2.toFixed(1)}" stroke="var(--lab-mirror-back)" stroke-width="14" stroke-linecap="round" />
+              <line x1="${ms.x1.toFixed(1)}" y1="${ms.y1.toFixed(1)}" x2="${ms.x2.toFixed(1)}" y2="${ms.y2.toFixed(1)}" stroke="${surfaceColor}" stroke-width="6" stroke-linecap="round" ${isRough ? 'stroke-dasharray="4 5"' : ''} />
+              <text x="${ms.cx}" y="${ms.cy - 22}" text-anchor="middle" fill="var(--lab-text)" font-size="13" font-weight="700">${labelName}</text>
+            </g>
+          `;
+        });
+        mirrorsLayer.innerHTML = mSvg;
+      }
+
+      // Position Flashlight
+      const torchGroup = document.getElementById('m2-torch-group');
+      if (torchGroup) {
+        torchGroup.setAttribute('transform', `translate(${cfg.torchPos.x}, ${cfg.torchPos.y}) rotate(${m2.torchAngle})`);
+      }
+
+      // Ray Tracing (max 5 bounces)
+      const torchRad = (m2.torchAngle * Math.PI) / 180;
+      let rx = cfg.torchPos.x + Math.cos(torchRad) * 40;
+      let ry = cfg.torchPos.y + Math.sin(torchRad) * 40;
+      let dx = Math.cos(torchRad);
+      let dy = Math.sin(torchRad);
+
+      const bounds = [
+        { x1: 0, y1: 0, x2: 640, y2: 0 },
+        { x1: 640, y1: 0, x2: 640, y2: 360 },
+        { x1: 640, y1: 360, x2: 0, y2: 360 },
+        { x1: 0, y1: 360, x2: 0, y2: 0 }
+      ];
+
+      let raysSvg = ``;
+      let normalsSvg = ``;
+      let hitTarget = false;
+      let bouncedCount = 0;
+
+      for (let step = 0; step < 5; step++) {
+        let best = null;
+        let hitType = 'bound';
+        let hitMirror = null;
+
+        // Check bounds
+        bounds.forEach(function (b) {
+          const hit = intersectRaySegment(rx, ry, dx, dy, b.x1, b.y1, b.x2, b.y2);
+          if (hit && (!best || hit.t < best.t)) {
+            best = hit;
+            hitType = 'bound';
+          }
+        });
+
+        // Check walls
+        cfg.walls.forEach(function (w) {
+          const hit = intersectRaySegment(rx, ry, dx, dy, w.x1, w.y1, w.x2, w.y2);
+          if (hit && (!best || hit.t < best.t)) {
+            best = hit;
+            hitType = 'wall';
+          }
+        });
+
+        // Check target circle
+        const tHit = intersectRayCircle(rx, ry, dx, dy, cfg.target.x, cfg.target.y, cfg.target.r);
+        if (tHit && (!best || tHit.t < best.t)) {
+          best = tHit;
+          hitType = 'target';
+        }
+
+        // Check mirrors
+        mirrorSegs.forEach(function (ms) {
+          const mHit = intersectRaySegment(rx, ry, dx, dy, ms.x1, ms.y1, ms.x2, ms.y2);
+          if (mHit && (!best || mHit.t < best.t)) {
+            best = mHit;
+            hitType = 'mirror';
+            hitMirror = ms;
+          }
+        });
+
+        if (!best) break;
+
+        const segColor = hitType === 'target' ? 'var(--lab-beam-hit)' : 'var(--lab-beam-gold)';
+        raysSvg += `<line x1="${rx.toFixed(1)}" y1="${ry.toFixed(1)}" x2="${best.x.toFixed(1)}" y2="${best.y.toFixed(1)}" stroke="${segColor}" stroke-width="14" stroke-linecap="round" opacity="0.28" />`;
+        raysSvg += `<line x1="${rx.toFixed(1)}" y1="${ry.toFixed(1)}" x2="${best.x.toFixed(1)}" y2="${best.y.toFixed(1)}" stroke="${segColor}" stroke-width="4" stroke-linecap="round" class="beam-flow" />`;
+        if (best.t > 45) {
+          raysSvg += createArrowPolygon(rx, ry, best.x, best.y, segColor);
+        }
+
+        if (hitType === 'target') {
+          hitTarget = bouncedCount > 0;
+          break;
+        }
+        if (hitType === 'bound' || hitType === 'wall') {
+          if (hitType === 'wall') {
+            raysSvg += `<circle cx="${best.x.toFixed(1)}" cy="${best.y.toFixed(1)}" r="8" fill="var(--lab-beam-gold)" opacity="0.85" />`;
+          }
+          break;
+        }
+        if (hitType === 'mirror' && hitMirror) {
+          // Compute surface normal facing the incoming ray
+          let nx = hitMirror.nx;
+          let ny = hitMirror.ny;
+          const dot = dx * nx + dy * ny;
+          if (dot > 0) {
+            nx = -nx;
+            ny = -ny;
+          }
+
+          if (isRough) {
+            // Diffuse scattered weak rays on rough surface along facing normal
+            const baseAngle = Math.atan2(ny, nx);
+            const scatterAngles = [-65, -35, -10, 15, 42, 70];
+            scatterAngles.forEach(function (offDeg) {
+              const sRad = baseAngle + (offDeg * Math.PI) / 180;
+              const sx = best.x + Math.cos(sRad) * 72;
+              const sy = best.y + Math.sin(sRad) * 72;
+              raysSvg += `<line x1="${best.x.toFixed(1)}" y1="${best.y.toFixed(1)}" x2="${sx.toFixed(1)}" y2="${sy.toFixed(1)}" stroke="var(--lab-beam-gold)" stroke-width="2" stroke-dasharray="4 4" opacity="0.48" />`;
+            });
+            break;
+          }
+
+          // Smooth mirror reflection: R = D - 2(D·N)N
+          const dotN = dx * nx + dy * ny;
+          const rdx = dx - 2 * dotN * nx;
+          const rdy = dy - 2 * dotN * ny;
+
+          if (m2.showNormals) {
+            const nEndX = best.x + nx * 64;
+            const nEndY = best.y + ny * 64;
+            normalsSvg += `<line x1="${best.x.toFixed(1)}" y1="${best.y.toFixed(1)}" x2="${nEndX.toFixed(1)}" y2="${nEndY.toFixed(1)}" stroke="var(--lab-mirror-edge)" stroke-width="2" stroke-dasharray="5 5" opacity="0.8" />`;
+            normalsSvg += `<circle cx="${best.x.toFixed(1)}" cy="${best.y.toFixed(1)}" r="5" fill="var(--lab-mirror-edge)" />`;
+          }
+
+          bouncedCount++;
+          rx = best.x + rdx * 0.8;
+          ry = best.y + rdy * 0.8;
+          dx = rdx;
+          dy = rdy;
+        }
+      }
+
+      const raysLayer = document.getElementById('m2-rays-layer');
+      const normalsLayer = document.getElementById('m2-normals-layer');
+      if (raysLayer) raysLayer.innerHTML = raysSvg;
+      if (normalsLayer) normalsLayer.innerHTML = normalsSvg;
+
+      // Update Target Visual & Feedback
+      const tOuter = document.getElementById('m2-target-outer');
+      const tInner = document.getElementById('m2-target-inner');
+      const hitPill = document.getElementById('m2-hit-pill');
+      const feedback = document.getElementById('m2-feedback');
+
+      const stage3NeedsTwoBounces = m2.stage === 3 ? bouncedCount >= 2 : bouncedCount >= 1;
+      const isSuccess = hitTarget && stage3NeedsTwoBounces;
+
+      if (tOuter) tOuter.setAttribute('stroke', isSuccess ? 'var(--lab-beam-hit)' : 'var(--primary-container)');
+      if (tInner) tInner.setAttribute('fill', isSuccess ? 'var(--lab-beam-hit)' : 'var(--primary-container)');
+
+      if (isRough) {
+        if (hitPill) {
+          hitPill.className = 'lab-status-pill blocked';
+          hitPill.textContent = `粗糙表面無法集中反光`;
+        }
+        if (feedback) {
+          feedback.className = 'feedback-box warning';
+          feedback.innerHTML = `<p><strong>實驗對比：</strong>粗糙紙板或橡皮擦表面凹凸不平，光線照上去會向四面八方散開，無法像光滑鏡子一樣把光反射到目標！</p>`;
+        }
+      } else if (isSuccess) {
+        if (hitPill) {
+          hitPill.className = 'lab-status-pill success';
+          hitPill.textContent = `命中目標！反射成功！`;
+        }
+        if (feedback) {
+          feedback.className = 'feedback-box positive';
+          feedback.innerHTML = `<p><strong>太棒了！</strong>光照射到光滑的鏡面後改變了行進方向，而且反射出來的光線依然沿著<strong>直線前進</strong>，準確擊中能量晶體！</p>`;
+        }
+        if (m2.stage <= 3 && m2.clearedStages.indexOf(m2.stage) === -1) {
+          m2.clearedStages.push(m2.stage);
+          unlockStar(`s2_${m2.stage}`);
+          saveState();
+        }
+      } else {
+        if (hitPill) {
+          hitPill.className = 'lab-status-pill';
+          hitPill.textContent = bouncedCount > 0 ? `已反射 ${bouncedCount} 次，繼續調整角度！` : `光線還沒照到鏡子喔`;
+        }
+        if (feedback) {
+          feedback.className = 'feedback-box';
+          feedback.innerHTML = `<p><strong>光線提示：</strong>試著轉動「手電筒照射角度」或「鏡子角度」，從不同方向照鏡子時，反射出去的方向也會跟著改變喔！</p>`;
+        }
+      }
+    }
+
+    // =========================================================================
+    // 6. Mission 3: Interactive Application Cards & Quiz Deck
+    // =========================================================================
+    const M3_CARDS = [
+      {
+        id: 'vest',
+        title: `反光背心`,
+        category: 'reflection',
+        catLabel: `光的反射`,
+        night: true,
+        summary: `夜晚或光線昏暗時，反光條把車燈光反射回駕駛眼中。`,
+        detail: `工作人員或交通導護穿著的反光背心，上面有特製的反光條，當汽車燈光照射到光滑的反光條時，會產生明顯的「光的反射」，提醒駕駛注意安全！`
+      },
+      {
+        id: 'bike',
+        title: `腳踏車反光片`,
+        category: 'reflection',
+        catLabel: `光的反射`,
+        night: true,
+        summary: `把後方來車的燈光反射回去，本身不會發光。`,
+        detail: `腳踏車後方與車輪上的反光片並不是燈泡，它利用光滑稜鏡面產生光的反射現象，讓後方汽機車駕駛清楚看見腳踏車的位置。`
+      },
+      {
+        id: 'kaleidoscope',
+        title: `萬花筒`,
+        category: 'reflection',
+        catLabel: `光的反射`,
+        night: false,
+        summary: `筒內三面鏡子多次反射，變出對稱美麗圖案。`,
+        detail: `英國科學家大衛‧布魯斯特發明的萬花筒，將三面鏡子圍成三角形放入圓筒中，讓碎紙花的影像經過鏡面「多次反射」，轉動圓筒就會看到千變萬化的對稱花樣！`
+      },
+      {
+        id: 'periscope',
+        title: `潛望鏡`,
+        category: 'reflection',
+        catLabel: `光的反射`,
+        night: false,
+        summary: `利用兩面鏡子改變光線方向，從低處看高處。`,
+        detail: `潛水艇在水面下利用潛望鏡觀察水面上的情況，秘密就是裡面斜放了兩面鏡子，讓上方的光線經過兩次「光的反射」傳進我們的眼睛。`
+      },
+      {
+        id: 'visor',
+        title: `汽車遮陽板`,
+        category: 'reflection',
+        catLabel: `光的反射`,
+        night: false,
+        summary: `銀色光滑表面反射陽光，減少熱量進入車內。`,
+        detail: `停在太陽下的汽車前擋風玻璃常會放上銀色遮陽板，利用它光滑的表面把強烈的陽光「反射」出去，減少陽光直射車內，降低車內溫度。`
+      },
+      {
+        id: 'moon',
+        title: `皎潔的月光`,
+        category: 'reflection',
+        catLabel: `光的反射`,
+        night: true,
+        summary: `月球本身不會發光，月光是反射太陽光的結果。`,
+        detail: `我們晚上看到的明亮月光，其實是月球表面「反射太陽光」而來的！因為是反射後的光，所以比直接看太陽柔和得多。`
+      },
+      {
+        id: 'water',
+        title: `水面波光粼粼`,
+        category: 'reflection',
+        catLabel: `光的反射`,
+        night: false,
+        summary: `平靜光滑的水面把陽光反射出來，閃閃發亮。`,
+        detail: `水面本身不是光源，但因為平靜的水面相當光滑，陽光照射在水面時會發生明顯的光的反射現象，看起來就像一片閃亮的銀波。`
+      },
+      {
+        id: 'candle',
+        title: `蠟燭與手電筒`,
+        category: 'source_straight',
+        catLabel: `光源發光`,
+        night: true,
+        summary: `本身能發出光線的物體，叫做「光源」。`,
+        detail: `停電的夜晚裡，點燃的蠟燭、手電筒或緊急照明燈自己會發光，屬於「光源」；而鏡子自己不會發光，在完全黑暗中無法照亮周圍！`
+      },
+      {
+        id: 'forest',
+        title: `樹林間透出的光束`,
+        category: 'source_straight',
+        catLabel: `光的直進`,
+        night: false,
+        summary: `穿過樹葉縫隙的光線，筆直向前照射。`,
+        detail: `清晨在樹林間看到一道道直直的光束，或是門縫透出的光線、手影遊戲，都是「光會直線前進」最生動的自然現象喔！`
+      },
+      {
+        id: 'police',
+        title: `警車警示燈與鳴笛`,
+        category: 'sound_light',
+        catLabel: `聲音與光的結合`,
+        night: true,
+        summary: `同時運用「聲音」與「光」傳遞緊急警示訊息。`,
+        detail: `警車、救護車與消防車結合了「聲音（高亢鳴笛）」和「光（閃爍警示燈）」，讓遠方或轉角處的行人都能第一時間察覺並禮讓。`
+      }
+    ];
+
+    function getCardSVG(id) {
+      if (id === 'vest') {
+        return `<svg width="130" height="110" viewBox="0 0 130 110" aria-hidden="true">
+          <path d="M32,16 L50,16 L54,30 L76,30 L80,16 L98,16 L108,44 L96,48 L96,96 L34,96 L34,48 L22,44 Z" fill="var(--lab-cone)"/>
+          <rect x="34" y="54" width="62" height="10" fill="var(--lab-vest-neon)"/>
+          <rect x="34" y="74" width="62" height="10" fill="var(--lab-vest-neon)"/>
+          <line x1="12" y1="42" x2="36" y2="58" stroke="var(--lab-beam-gold)" stroke-width="3" stroke-dasharray="4 3"/>
+          <line x1="36" y1="58" x2="10" y2="74" stroke="var(--lab-vest-neon)" stroke-width="4"/>
+        </svg>`;
+      }
+      if (id === 'bike') {
+        return `<svg width="130" height="110" viewBox="0 0 130 110" aria-hidden="true">
+          <circle cx="65" cy="56" r="38" fill="none" stroke="var(--lab-muted)" stroke-width="6"/>
+          <circle cx="65" cy="56" r="8" fill="var(--lab-muted)"/>
+          <rect x="52" y="26" width="26" height="12" rx="4" fill="var(--error)" stroke="var(--lab-beam-gold)" stroke-width="2"/>
+          <line x1="16" y1="20" x2="54" y2="32" stroke="var(--lab-beam-gold)" stroke-width="3"/>
+          <line x1="54" y1="32" x2="18" y2="46" stroke="var(--lab-beam-laser)" stroke-width="4"/>
+        </svg>`;
+      }
+      if (id === 'kaleidoscope') {
+        return `<svg width="130" height="110" viewBox="0 0 130 110" aria-hidden="true">
+          <polygon points="65,16 106,86 24,86" fill="var(--lab-mirror)" opacity="0.28" stroke="var(--secondary)" stroke-width="4"/>
+          <polygon points="65,30 92,78 38,78" fill="none" stroke="var(--primary)" stroke-width="3"/>
+          <circle cx="65" cy="56" r="10" fill="var(--primary)"/>
+          <circle cx="54" cy="68" r="6" fill="var(--tertiary)"/>
+          <circle cx="76" cy="68" r="6" fill="var(--lab-beam-gold)"/>
+          <circle cx="65" cy="42" r="5" fill="var(--secondary)"/>
+        </svg>`;
+      }
+      if (id === 'periscope') {
+        return `<svg width="130" height="110" viewBox="0 0 130 110" aria-hidden="true">
+          <path d="M40,20 L84,20 L84,42 L68,42 L68,72 L94,72 L94,94 L46,94 L46,42 L40,42 Z" fill="var(--secondary)"/>
+          <line x1="48" y1="24" x2="64" y2="40" stroke="var(--lab-mirror)" stroke-width="5" stroke-linecap="round"/>
+          <line x1="48" y1="74" x2="64" y2="90" stroke="var(--lab-mirror)" stroke-width="5" stroke-linecap="round"/>
+          <polyline points="18,32 56,32 56,82 106,82" fill="none" stroke="var(--lab-beam-gold)" stroke-width="3" stroke-dasharray="5 3"/>
+        </svg>`;
+      }
+      if (id === 'visor') {
+        return `<svg width="130" height="110" viewBox="0 0 130 110" aria-hidden="true">
+          <rect x="20" y="34" width="90" height="52" rx="10" fill="var(--lab-glass)" stroke="var(--secondary)" stroke-width="4"/>
+          <rect x="26" y="40" width="78" height="40" rx="6" fill="var(--lab-mirror)" opacity="0.75"/>
+          <line x1="36" y1="48" x2="54" y2="70" stroke="var(--lab-white)" stroke-width="4" stroke-linecap="round"/>
+          <line x1="60" y1="48" x2="78" y2="70" stroke="var(--lab-white)" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="24" cy="18" r="10" fill="var(--lab-sun-gold)"/>
+          <polyline points="34,24 64,52 94,20" fill="none" stroke="var(--lab-sun-gold)" stroke-width="3"/>
+        </svg>`;
+      }
+      if (id === 'moon') {
+        return `<svg width="130" height="110" viewBox="0 0 130 110" aria-hidden="true">
+          <circle cx="24" cy="24" r="12" fill="var(--lab-sun-gold)"/>
+          <circle cx="84" cy="60" r="24" fill="var(--lab-beam-gold)"/>
+          <circle cx="76" cy="54" r="4" fill="var(--lab-rough)" opacity="0.45"/>
+          <circle cx="92" cy="68" r="6" fill="var(--lab-rough)" opacity="0.45"/>
+          <polyline points="36,30 68,52 40,86" fill="none" stroke="var(--lab-beam-gold)" stroke-width="3" stroke-dasharray="5 4"/>
+        </svg>`;
+      }
+      if (id === 'water') {
+        return `<svg width="130" height="110" viewBox="0 0 130 110" aria-hidden="true">
+          <circle cx="30" cy="24" r="12" fill="var(--lab-sun-gold)"/>
+          <rect x="14" y="60" width="102" height="36" rx="10" fill="var(--tertiary)"/>
+          <line x1="26" y1="74" x2="58" y2="74" stroke="var(--lab-white)" stroke-width="4" stroke-linecap="round"/>
+          <line x1="70" y1="84" x2="104" y2="84" stroke="var(--lab-beam-gold)" stroke-width="4" stroke-linecap="round"/>
+          <polyline points="40,34 65,64 96,34" fill="none" stroke="var(--lab-sun-gold)" stroke-width="3"/>
+        </svg>`;
+      }
+      if (id === 'candle') {
+        return `<svg width="130" height="110" viewBox="0 0 130 110" aria-hidden="true">
+          <rect x="52" y="52" width="26" height="44" rx="6" fill="var(--primary-container)"/>
+          <line x1="65" y1="44" x2="65" y2="52" stroke="var(--lab-white)" stroke-width="3"/>
+          <path d="M65,16 C76,30 76,44 65,46 C54,44 54,30 65,16 Z" fill="var(--lab-sun-gold)"/>
+          <circle cx="65" cy="34" r="22" fill="var(--lab-beam-gold)" opacity="0.25"/>
+        </svg>`;
+      }
+      if (id === 'forest') {
+        return `<svg width="130" height="110" viewBox="0 0 130 110" aria-hidden="true">
+          <polygon points="34,26 14,82 54,82" fill="var(--lab-leaf)"/>
+          <polygon points="94,30 74,82 114,82" fill="var(--lab-leaf)"/>
+          <polygon points="56,14 38,94 64,94" fill="var(--lab-beam-gold)" opacity="0.45"/>
+          <polygon points="72,14 68,94 94,94" fill="var(--lab-beam-gold)" opacity="0.45"/>
+          <rect x="14" y="82" width="102" height="14" rx="6" fill="var(--lab-rough)"/>
+        </svg>`;
+      }
+      // police
+      return `<svg width="130" height="110" viewBox="0 0 130 110" aria-hidden="true">
+        <rect x="20" y="54" width="90" height="30" rx="10" fill="var(--lab-white)"/>
+        <path d="M36,54 L46,34 L84,34 L94,54 Z" fill="var(--tertiary)"/>
+        <rect x="54" y="24" width="22" height="10" rx="4" fill="var(--error)"/>
+        <circle cx="40" cy="84" r="10" fill="var(--secondary)"/>
+        <circle cx="90" cy="84" r="10" fill="var(--secondary)"/>
+        <path d="M28,22 Q18,32 28,42" fill="none" stroke="var(--lab-beam-gold)" stroke-width="3" stroke-linecap="round"/>
+        <path d="M102,22 Q112,32 102,42" fill="none" stroke="var(--lab-beam-laser)" stroke-width="3" stroke-linecap="round"/>
+      </svg>`;
+    }
+
+    function setM3Mode(mode) {
+      appState.m3.mode = mode;
+      playSoundPop();
+      renderM3();
+      saveState();
+    }
+
+    function filterM3Cards(filter, btn) {
+      appState.m3.filter = filter;
+      playSoundPop();
+      if (btn && btn.parentElement) {
+        const btns = btn.parentElement.querySelectorAll('.pill-choice');
+        btns.forEach(function (b) { b.classList.remove('is-selected'); });
+        btn.classList.add('is-selected');
+      }
+      renderM3Cards();
+      saveState();
+    }
+
+    function toggleM3CardDetail(cardId) {
+      playSoundPop();
+      if (appState.m3.exploredIds.indexOf(cardId) === -1) {
+        appState.m3.exploredIds.push(cardId);
+      }
+      if (appState.m3.exploredIds.length >= 6) {
+        unlockStar('s3_explore');
+      }
+      const secret = document.getElementById(`secret-${cardId}`);
+      if (secret) {
+        const willOpen = secret.hidden;
+        secret.hidden = !willOpen;
+      }
+      saveState();
+    }
+
+    function renderM3Cards() {
+      const grid = document.getElementById('m3-cards-grid');
+      if (!grid) return;
+      const f = appState.m3.filter;
+      const list = M3_CARDS.filter(function (c) {
+        return f === 'all' || c.category === f;
+      });
+      let html = ``;
+      list.forEach(function (card) {
+        const isExplored = appState.m3.exploredIds.indexOf(card.id) !== -1;
+        const badgeClass = card.category === 'reflection' ? 'badge-pill sky' : (card.category === 'sound_light' ? 'badge-pill grape' : 'badge-pill warning');
+        html += `
+          <div class="app-card" role="button" tabindex="0" onclick="toggleM3CardDetail('${card.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleM3CardDetail('${card.id}');}">
+            <div class="hero-top">
+              <span class="${badgeClass}">${card.catLabel}</span>
+              <span class="kicker-label">${isExplored ? '已探索' : '點擊看原理'}</span>
+            </div>
+            <div class="card-illust-wrap ${card.night ? 'night' : ''}">
+              ${getCardSVG(card.id)}
+            </div>
+            <h3 class="sub-heading">${card.title}</h3>
+            <p style="margin: 0; color: var(--on-surface-variant);">${card.summary}</p>
+            <div id="secret-${card.id}" class="card-secret" ${isExplored ? '' : 'hidden'}>
+              <span class="kicker-label" style="color: var(--primary);">科學小解密</span>
+              <p style="margin: 0;">${card.detail}</p>
+            </div>
+          </div>
+        `;
+      });
+      grid.innerHTML = html;
+    }
+
+    function renderM3Quiz() {
+      const m3 = appState.m3;
+      const totalQ = m3.quizOrder.length;
+      const idx = Math.min(m3.quizIndex, totalQ - 1);
+      const card = M3_CARDS[m3.quizOrder[idx]];
+      if (!card) return;
+
+      const progEl = document.getElementById('m3-quiz-progress');
+      const scoreEl = document.getElementById('m3-quiz-score');
+      const illustEl = document.getElementById('m3-quiz-illust');
+      const titleEl = document.getElementById('m3-quiz-title');
+      const nextBtn = document.getElementById('btn-m3-next');
+      const feedbackEl = document.getElementById('m3-quiz-feedback');
+
+      if (progEl) progEl.textContent = `第 ${idx + 1} / ${totalQ} 題`;
+      if (scoreEl) scoreEl.textContent = `答對 ${m3.quizCorrectCount} 題`;
+      if (illustEl) {
+        illustEl.className = `card-illust-wrap ${card.night ? 'night' : ''}`;
+        illustEl.innerHTML = getCardSVG(card.id);
+      }
+      if (titleEl) titleEl.textContent = card.title;
+      if (nextBtn) {
+        nextBtn.disabled = !m3.quizAnsweredCurrent;
+        const btnSpan = nextBtn.querySelector('span');
+        if (btnSpan) {
+          btnSpan.textContent = idx + 1 >= totalQ ? `看總成績` : `下一題挑戰`;
+        }
+      }
+
+      const choiceBtns = document.querySelectorAll('.quiz-deck-btn');
+      choiceBtns.forEach(function (b) {
+        b.classList.remove('is-correct', 'is-wrong');
+        b.disabled = m3.quizAnsweredCurrent;
+      });
+      if (!m3.quizAnsweredCurrent && feedbackEl) {
+        feedbackEl.className = 'feedback-box';
+        feedbackEl.innerHTML = `<p><strong>作答提示：</strong>點擊左方選項進行分類，馬上就會看到動畫原理小解析！</p>`;
+      }
+    }
+
+    function submitM3Quiz(choiceCat, btn) {
+      const m3 = appState.m3;
+      if (m3.quizAnsweredCurrent) return;
+      const card = M3_CARDS[m3.quizOrder[m3.quizIndex]];
+      if (!card) return;
+
+      m3.quizAnsweredCurrent = true;
+      const isRight = card.category === choiceCat;
+      const feedbackEl = document.getElementById('m3-quiz-feedback');
+      const nextBtn = document.getElementById('btn-m3-next');
+      const choiceBtns = document.querySelectorAll('.quiz-deck-btn');
+
+      choiceBtns.forEach(function (b) { b.disabled = true; });
+      if (isRight) {
+        btn.classList.add('is-correct');
+        m3.quizCorrectCount++;
+        playSoundSuccess();
+        if (feedbackEl) {
+          feedbackEl.className = 'feedback-box positive';
+          feedbackEl.innerHTML = `<p><strong>答對了！這是「${card.catLabel}」：</strong>${card.detail}</p>`;
+        }
+      } else {
+        btn.classList.add('is-wrong');
+        playSoundWrong();
+        if (feedbackEl) {
+          feedbackEl.className = 'feedback-box warning';
+          feedbackEl.innerHTML = `<p><strong>差一點喔！正解是「${card.catLabel}」：</strong>${card.detail}</p>`;
+        }
+      }
+
+      if (m3.quizCorrectCount >= 3) unlockStar('s3_quiz1');
+      if (m3.quizCorrectCount >= 6) unlockStar('s3_quiz2');
+
+      const scoreEl = document.getElementById('m3-quiz-score');
+      if (scoreEl) scoreEl.textContent = `答對 ${m3.quizCorrectCount} 題`;
+      if (nextBtn) nextBtn.disabled = false;
+      saveState();
+    }
+
+    function nextM3QuizCard() {
+      const m3 = appState.m3;
+      playSoundPop();
+      if (m3.quizIndex + 1 >= m3.quizOrder.length) {
+        const feedbackEl = document.getElementById('m3-quiz-feedback');
+        if (feedbackEl) {
+          feedbackEl.className = 'feedback-box positive';
+          feedbackEl.innerHTML = `<p><strong>全數挑戰完成！</strong>你在 ${m3.quizOrder.length} 題中答對了 ${m3.quizCorrectCount} 題！可以點擊「重新挑戰卡牌」再玩一次！</p>`;
+        }
+        const nextBtn = document.getElementById('btn-m3-next');
+        if (nextBtn) nextBtn.disabled = true;
+        return;
+      }
+      m3.quizIndex++;
+      m3.quizAnsweredCurrent = false;
+      renderM3Quiz();
+      saveState();
+    }
+
+    function restartM3Quiz() {
+      playSoundPop();
+      appState.m3.quizIndex = 0;
+      appState.m3.quizCorrectCount = 0;
+      appState.m3.quizAnsweredCurrent = false;
+      renderM3Quiz();
+      saveState();
+    }
+
+    function renderM3() {
+      const isExplore = appState.m3.mode === 'explore';
+      const expBtn = document.getElementById('btn-m3-explore');
+      const quizBtn = document.getElementById('btn-m3-quiz');
+      const expView = document.getElementById('m3-explore-view');
+      const quizView = document.getElementById('m3-quiz-view');
+
+      if (expBtn) expBtn.classList.toggle('is-active', isExplore);
+      if (quizBtn) quizBtn.classList.toggle('is-active', !isExplore);
+      if (expView) expView.hidden = !isExplore;
+      if (quizView) quizView.hidden = isExplore;
+
+      renderM3Cards();
+      renderM3Quiz();
+    }
+
+    // =========================================================================
+    // 7. Initialization
+    // =========================================================================
+    function applyFullStateToUI() {
+      updateProgressUI();
+      switchMission(appState.activeMission || 1);
+      renderHoseSim();
+      renderShadowSim();
+      renderM2Simulation();
+      renderM3();
+    }
+
+    function mergeSavedState(saved) {
+      if (!saved || typeof saved !== 'object') return;
+      if (typeof saved.activeMission === 'number') appState.activeMission = saved.activeMission;
+      if (typeof saved.soundEnabled === 'boolean') appState.soundEnabled = saved.soundEnabled;
+      if (Array.isArray(saved.earnedStars)) appState.earnedStars = saved.earnedStars;
+      if (saved.m1 && typeof saved.m1 === 'object') Object.assign(appState.m1, saved.m1);
+      if (saved.m2 && typeof saved.m2 === 'object') Object.assign(appState.m2, saved.m2);
+      if (saved.m3 && typeof saved.m3 === 'object') Object.assign(appState.m3, saved.m3);
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          mergeSavedState(saved);
+        }
+      } catch (err) {
+        // Fallback cleanly to defaults
+      }
+
+      applyFullStateToUI();
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
